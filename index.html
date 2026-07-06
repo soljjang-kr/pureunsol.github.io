@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B2B Revenue Ops Console | Portfolio Demo</title>
+  <style>
+    @font-face{font-family:Pretendard;font-weight:45 920;font-style:normal;font-display:swap;src:url("PretendardVariable.woff2") format("woff2-variations")}
+    :root{
+      --bg:#f5f7fa;--paper:#fbfcfe;--panel:#fff;--ink:#111827;--text:#2f3b4a;--muted:#788595;
+      --line:#e1e6ee;--line2:#cfd7e3;--nav:#17212d;--nav2:#101821;--mint:#10a79d;--mint2:#e8f7f5;
+      --blue:#3f6fa9;--green:#3d8a61;--amber:#c97a1c;--red:#b4483f;--violet:#6652a8;--r:8px;
+      --shadow:0 14px 38px rgba(17,24,39,.07);--shadow-sm:0 1px 2px rgba(17,24,39,.05);--mono:"Pretendard","Malgun Gothic",system-ui,sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:14px;letter-spacing:0;-webkit-font-smoothing:antialiased}
+    button,input,select{font:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:6px}
+    *{scrollbar-width:thin;scrollbar-color:#cbd4df transparent}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#cbd4df;border:2px solid transparent;border-radius:999px;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background:#aeb9c7;background-clip:padding-box}
+    .app{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}
+    .side{position:sticky;top:0;height:100vh;background:var(--nav);color:#c8d1dc;padding:20px 14px;display:flex;flex-direction:column;border-right:1px solid #0b121b}
+    .brand{padding:4px 10px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .brand strong{display:block;color:#fff;font-size:18px;font-weight:880;line-height:1.25}.brand small{display:block;margin-top:8px;color:#8fa0b3;line-height:1.5}
+    .sample{display:inline-flex;align-items:center;gap:7px;margin-top:14px;border:1px solid rgba(16,167,157,.34);background:rgba(16,167,157,.12);color:#dbfffb;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:820}.sample i{width:7px;height:7px;background:var(--mint);border-radius:9px}
+    .nav{flex:1;min-height:0;padding:15px 2px 15px 0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-ms-overflow-style:none}.nav::-webkit-scrollbar{width:0;height:0;display:none}.nav h4{margin:17px 8px 7px;color:#66778a;font-size:10px;font-weight:860;letter-spacing:.08em}.nav button{width:100%;border:0;background:transparent;color:#c6d0dc;text-align:left;padding:8px 10px;border-radius:7px;display:flex;align-items:center;gap:9px;font-weight:650;transition:background .14s,color .14s}.nav button:hover{background:rgba(255,255,255,.06);color:#fff}.nav button.on{background:#fff;color:#15202c;box-shadow:var(--shadow-sm)}.ico{width:7px;height:7px;border-radius:99px;background:#7b8fa5}.on .ico{background:var(--mint)}
+    .foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding:12px 9px 2px;color:#8292a6;font-size:11px;line-height:1.55}.main{min-width:0}
+    .top{position:sticky;top:0;z-index:4;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px 24px;display:flex;align-items:center;gap:10px}.top h1{margin:0;color:var(--ink);font-size:18px;font-weight:880}.sp{flex:1}
+    .pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);color:#526171;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:760}.search{width:270px;max-width:32vw;border:1px solid var(--line2);border-radius:999px;padding:8px 13px;background:#fff;color:var(--text);box-shadow:var(--shadow-sm)}.ghost{border:1px solid var(--line);background:#fff;color:#5d6876;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:780}.ghost:hover{border-color:#9fb0c3;color:#17212d}
+    .wrap{padding:24px 26px 44px;max-width:1560px}.notice{margin-bottom:16px;background:#fff;border:1px solid var(--line);color:#5d6876;border-radius:var(--r);padding:11px 13px;font-size:12px;font-weight:720;box-shadow:var(--shadow-sm)}.view{display:none}.view.on{display:block}
+    .grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1.2fr .8fr}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+    .panel,.kpi,.card,.event,.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+    .panel{padding:18px;min-width:0}.panel h2,.panel h3{margin:0 0 14px;color:var(--ink);font-size:15px;font-weight:860;display:flex;align-items:center;gap:8px}.panel h2:before,.panel h3:before{content:"";width:3px;height:15px;border-radius:6px;background:var(--mint)}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#17212d,#1f3447);color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:28px;min-height:292px;box-shadow:var(--shadow)}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(0deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:72px 54px;opacity:.6}
+    .hero>*{position:relative}.hero .eyebrow{color:#8ff0e8;font-size:12px;font-weight:880;letter-spacing:.08em}.hero h2{margin:12px 0 12px;max-width:860px;color:#fff;font-size:30px;line-height:1.2;font-weight:860}.hero p{max-width:790px;margin:0;color:#cbd8e4;line-height:1.68}
+    .spine{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:28px}.spine .node{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:10px}.node b{display:block;color:#fff}.node span{display:block;margin-top:4px;font-size:11px;color:#b5c4d2}
+    .kpi{padding:16px;min-height:106px}.kpi[data-jump]{cursor:pointer;transition:border-color .14s,box-shadow .14s,transform .14s}.kpi[data-jump]:hover,.kpi[data-jump]:focus-visible{border-color:#9bd7d1;box-shadow:var(--shadow);transform:translateY(-1px)}.kpi .v{color:var(--ink);font-size:26px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}.kpi .k{margin-top:9px;font-size:12px;font-weight:820;color:#4d5c6c}.kpi .d{margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.45}.kpi.warn{border-color:#ead4a9;background:#fffaf2}.kpi.bad{border-color:#edc3bd;background:#fff8f7}
+    .react-numbers{margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:15px}.rn-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.rn-title b{display:block;color:var(--ink);font-size:15px;font-weight:880}.rn-title span{display:block;margin-top:4px;color:var(--muted);font-size:12px}.rn-tabs{margin-left:auto;display:inline-flex;gap:3px;border:1px solid var(--line);background:#f5f7fa;border-radius:999px;padding:3px}.rn-tab{border:0;background:transparent;color:#5d6876;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:820}.rn-tab.on{background:#17212d;color:#fff;box-shadow:var(--shadow-sm)}.rn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.rn-card{position:relative;overflow:hidden;min-height:114px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(180deg,#fff,#f8fafc);padding:14px}.rn-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--mint)}.rn-card.warn:before{background:var(--amber)}.rn-card.risk:before{background:var(--red)}.rn-label{display:block;color:#566475;font-size:12px;font-weight:830}.rn-value{display:block;margin-top:12px;color:var(--ink);font-size:28px;line-height:1;font-weight:910;font-variant-numeric:tabular-nums}.rn-note{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;color:var(--muted);font-size:11.5px;line-height:1.35}.rn-delta{color:#12766f;font-weight:840}.rn-card.warn .rn-delta{color:#9a650f}.rn-card.risk .rn-delta{color:#963b35}
+    .btns,.actionbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}.chip,.mini-btn{border:1px solid var(--line2);background:#fff;color:#516171;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:780}.chip.on{background:var(--nav);color:#fff;border-color:var(--nav)}.mini-btn:hover{border-color:#9fb0c3;color:#17212d}.mini-btn.done{background:var(--mint2);border-color:#9bd7d1;color:#11635e}
+    table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;padding:0;border-bottom:1px solid var(--line2);background:#f8fafc;color:#596676;font-size:11px;font-weight:840;letter-spacing:.055em;text-transform:uppercase}td{padding:10px 11px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}tbody tr:last-child td{border-bottom:none}tr:hover td{background:#f4fbfa}.n{text-align:right}.sort-btn{width:100%;border:0;background:transparent;color:inherit;text-align:left;padding:10px 11px;font-size:11px;font-weight:840;letter-spacing:.055em;text-transform:uppercase;display:flex;align-items:center;gap:5px}.n .sort-btn{text-align:right;justify-content:flex-end}.sort-btn:after{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #aeb8c5;opacity:.65}.sorted.asc .sort-btn:after{border-top:0;border-bottom:5px solid var(--mint);opacity:1}.sorted.desc .sort-btn:after{border-top:5px solid var(--mint);opacity:1}.tw{overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff;scrollbar-color:#d7dee8 transparent}.tw::-webkit-scrollbar{width:6px;height:6px}.tw::-webkit-scrollbar-thumb{background:#d7dee8;border:0;border-radius:999px}.tw table{min-width:760px}
+    .status{display:inline-flex;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:820}.ok{background:#e3f4e9;color:#2f7651}.wait{background:#fff0d8;color:#946017}.risk{background:#fae3e1;color:#963b35}.info{background:#e7effa;color:#315f96}.violet{background:#eee9fb;color:#6046a3}
+    .chart{height:225px;display:flex;align-items:end;gap:8px;border-bottom:1px solid var(--line2);padding:11px 4px 0}.bar{flex:1;min-width:17px;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;height:100%}.bar i{width:100%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--mint),#0f8f86);min-height:8px}.bar:nth-child(3n) i{background:linear-gradient(180deg,var(--blue),#315d8f)}.bar:nth-child(4n) i{background:linear-gradient(180deg,var(--amber),#a96512)}.bar span{font-size:10px;color:var(--muted)}
+    .react-chart-slot{min-height:306px}.rx-chart{min-height:306px}.rx-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}.rx-title b{display:block;color:var(--ink);font-size:13px;font-weight:880}.rx-title span{display:block;margin-top:4px;color:var(--muted);font-size:11.5px}.rx-badge{margin-left:auto;border:1px solid var(--line);background:#f8fafc;color:#617181;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:840;white-space:nowrap}.rx-selected{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;border-bottom:1px solid var(--line2);padding:0 2px 11px;margin-bottom:8px}.rx-selected b{display:block;color:var(--muted);font-size:11px;font-weight:780}.rx-selected strong{display:block;margin-top:4px;color:var(--ink);font-size:26px;line-height:1;font-variant-numeric:tabular-nums}.rx-selected span{display:block;color:#617181;font-size:12px;font-weight:760;text-align:right}.rx-selected em{font-style:normal;color:#12766f;font-weight:880}.rx-selected em.down{color:#9b3a34}.rx-plot{height:205px;display:grid;grid-template-columns:repeat(12,minmax(22px,1fr));gap:8px;align-items:end;border-bottom:1px solid var(--line2);padding:10px 3px 0}.rx-col{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;border:0;background:transparent;padding:0;cursor:pointer;font:inherit;color:inherit;border-radius:8px}.rx-col.on .rx-bar{box-shadow:0 0 0 3px rgba(16,167,157,.15);filter:saturate(1.08)}.rx-col.on .rx-bar.forecast{box-shadow:0 0 0 3px rgba(56,103,158,.16)}.rx-col.on .rx-label{color:var(--ink);font-weight:880}.rx-col:focus-visible{outline:2px solid rgba(16,167,157,.55);outline-offset:3px}.rx-bars{position:relative;width:100%;height:168px;display:flex;align-items:end;justify-content:center;gap:3px}.rx-bar{width:min(18px,42%);min-height:7px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--mint),#0f8f86)}.rx-bar.forecast{background:linear-gradient(180deg,var(--blue),#315d8f)}.rx-label{font-size:10px;color:var(--muted);white-space:nowrap}.rx-value{position:absolute;bottom:100%;margin-bottom:5px;color:#334155;font-size:10px;font-weight:860;white-space:nowrap}.rx-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.rx-mini{border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px}.rx-mini span{display:block;color:var(--muted);font-size:11px}.rx-mini b{display:block;margin-top:5px;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}.rx-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:9px;color:#617181;font-size:11.5px}.rx-dot{width:8px;height:8px;border-radius:99px;display:inline-block;margin-right:5px;background:var(--mint)}.rx-dot.forecast{background:var(--blue)}
+    .bars{display:grid;gap:10px}.rowbar{display:grid;grid-template-columns:132px 1fr 76px;gap:10px;align-items:center}.track{height:10px;background:#edf2f7;border-radius:999px;overflow:hidden}.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--blue))}.rowbar span{font-size:12px;color:#617181}.rowbar b{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card{padding:14px;min-height:120px;transition:border-color .14s,box-shadow .14s,transform .14s}.card b{display:block;color:var(--ink);font-weight:840}.card span{display:block;margin-top:6px;color:var(--muted);font-size:12px;line-height:1.48}.card em{display:inline-flex;margin-top:11px;font-style:normal;background:var(--mint2);color:#11635e;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:820}
+    .client,.client-row{cursor:pointer}.client:hover{border-color:#96d1ca;box-shadow:var(--shadow);transform:translateY(-1px)}.client-row:hover td{background:#eef9f8!important}.matrix table{min-width:900px}.cellbar{height:7px;background:#edf2f7;border-radius:999px;overflow:hidden}.cellbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--green))}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;margin-bottom:5px;color:var(--muted);font-size:11px;font-weight:820}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line2);border-radius:8px;background:#fff;color:var(--text);padding:9px 10px}.field textarea{min-height:70px;resize:vertical}.full{grid-column:1/-1}.doc-preview{border:1px solid var(--line);border-radius:8px;background:#fff;padding:16px}.doc-head{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line2);padding-bottom:12px;margin-bottom:12px}.doc-head b{display:block;color:var(--ink);font-size:16px}.doc-head span,.doc-preview small{display:block;color:var(--muted);font-size:11.5px;line-height:1.45}.doc-total{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.doc-total div{border:1px solid var(--line);border-radius:8px;padding:10px;background:#f8fafc}.doc-total span{display:block;color:var(--muted);font-size:11px}.doc-total b{display:block;margin-top:4px;color:var(--ink);font-size:15px;text-align:right}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}.step{border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px;min-height:92px}.step i{display:inline-flex;width:22px;height:22px;border-radius:999px;background:var(--mint2);color:#11635e;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:900}.step b{display:block;margin-top:9px;color:var(--ink)}.step span{display:block;margin-top:5px;color:var(--muted);font-size:11.5px;line-height:1.35}.empty{padding:18px!important;text-align:center;color:var(--muted)}.search-empty{margin-bottom:14px;border:1px dashed #cbd6e2;border-radius:var(--r);background:#fff;color:#607084;padding:14px;font-size:13px;font-weight:760}.search-empty b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}.jump-row,.db-row,.invoice-row,.contract-row,.case-row,.payment-case-row,.pipeline-row,.journey-row{cursor:pointer}.jump-row:hover td,.db-row:hover td,.db-row.on td,.invoice-row:hover td,.invoice-row.on td,.contract-row:hover td,.contract-row.on td,.case-row:hover td,.case-row.on td,.payment-case-row:hover td,.payment-case-row.on td,.pipeline-row:hover td,.journey-row:hover td{background:#eef9f8!important}.ledger-pick.on{border-color:#96d1ca;box-shadow:var(--shadow);transform:translateY(-1px)}.toast{position:fixed;right:22px;bottom:22px;z-index:40;max-width:min(380px,calc(100vw - 32px));border:1px solid #9bd7d1;background:#17212d;color:#fff;border-radius:10px;padding:12px 14px;font-size:13px;font-weight:760;box-shadow:0 18px 45px rgba(15,23,42,.26);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .16s,transform .16s}.toast.on{opacity:1;transform:translateY(0)}body.modal-open{overflow:hidden}
+    .mini-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.mini-grid+.tw,.logic-flow+.tw,.tw+.tw{margin-top:12px}.mini-card{border:1px solid var(--line);background:#fff;border-radius:8px;padding:11px}.mini-card[data-jump]{cursor:pointer;transition:border-color .14s,box-shadow .14s,transform .14s}.mini-card[data-jump]:hover,.mini-card[data-jump]:focus-visible{border-color:#9bd7d1;box-shadow:var(--shadow);transform:translateY(-1px)}.mini-card b{display:block;color:var(--ink);font-size:14px}.mini-card span{display:block;margin-top:5px;color:#718093;font-size:11px;line-height:1.45}.impact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.impact-card{border:1px solid #b7ddd9;background:linear-gradient(180deg,#fff,#f3fbfa);border-radius:8px;padding:14px;min-height:126px;cursor:pointer;transition:border-color .14s,box-shadow .14s,transform .14s}.impact-card:hover,.impact-card:focus-visible{border-color:#72c6bf;box-shadow:var(--shadow);transform:translateY(-1px)}.impact-card .tag{display:block;color:#12766f;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}.impact-card b{display:block;margin-top:9px;color:#17212d;font-size:22px;line-height:1.12;font-weight:920;font-variant-numeric:tabular-nums}.impact-card span{display:block;margin-top:8px;color:#4e5d6e;font-size:12px;line-height:1.45}.impact-card small{display:block;margin-top:9px;color:#8995a4;font-size:10.5px;font-weight:760}.logic-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.logic-flow div{border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px}.logic-flow b{display:block;color:var(--ink);font-size:13px}.logic-flow span{display:block;margin-top:6px;color:#6f7d8e;font-size:12px;line-height:1.5}.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pipe .box{padding:12px}.pipe b{display:block;color:var(--ink);font-size:13px}.pipe span{display:block;margin-top:6px;color:#748295;font-size:11px;line-height:1.45}
+    .schema{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.box{padding:12px;text-align:center;min-height:82px}.box b{display:block;color:#17212d}.box span{display:block;margin-top:5px;color:var(--muted);font-size:11.5px;line-height:1.35}
+    .timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.event{padding:13px;position:relative}.event:before{content:"";position:absolute;left:12px;top:0;width:28px;height:3px;background:var(--mint);border-radius:0 0 3px 3px}.event b{display:block;color:var(--ink)}.event span{display:block;margin-top:6px;color:var(--muted);font-size:11.5px;line-height:1.4}
+    .api-list{display:grid;gap:8px;max-height:520px;overflow:auto;padding-right:3px}.api-endpoint{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px;text-align:left}.api-endpoint.on,.api-endpoint:hover{border-color:#9bd7d1;background:#f5fbfa}.api-endpoint b{display:block;color:var(--ink);font-size:12px}.api-endpoint span{display:block;margin-top:4px;color:var(--muted);font-size:11px}.api-chip{display:inline-flex;align-items:center;border-radius:999px;background:#edf7f6;color:#12766f;padding:3px 7px;font-size:10.5px;font-weight:880;margin-right:5px}.api-meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.api-json{margin:0;min-height:420px;max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#101822;color:#dbeafe;padding:14px;font-size:12px;line-height:1.55;white-space:pre-wrap}.api-json.loading{color:#93a4b8}.api-health{display:grid;gap:8px}.api-health .rowbar{grid-template-columns:150px 1fr 58px}
+    .modal{display:none;position:fixed;inset:0;z-index:20;background:rgba(15,23,42,.48);align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.sheet{width:min(940px,96vw);max-height:91vh;overflow:auto;background:#f6f8fb;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.26);scrollbar-color:#d7dee8 transparent}.sheet::-webkit-scrollbar{width:6px;height:6px}.sheet::-webkit-scrollbar-thumb{background:#d7dee8;border:0;border-radius:999px}.sheet-head{background:#17212d;color:#fff;padding:21px 23px;display:flex;gap:12px}.sheet-head h3{margin:0;font-size:20px}.sheet-head p{margin:6px 0 0;color:#b8c5d4}.x{margin-left:auto;border:0;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;width:34px;height:34px;font-size:21px}.sheet-body{padding:18px}
+    @media(max-width:1100px){.app{grid-template-columns:1fr}.side{position:relative;height:auto}.top{flex-wrap:wrap}.search{order:3;width:min(100%,520px);max-width:none}.ghost{order:4}.g2,.g3{grid-template-columns:1fr}.g4,.g5,.cards,.spine,.schema,.timeline,.rn-grid,.flow,.mini-grid,.impact-grid,.logic-flow,.pipe{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.top{padding:12px 14px}.search{order:5;width:100%;max-width:none}.ghost{padding:6px 9px}.wrap{padding:15px 14px 34px}.g4,.g5,.cards,.spine,.schema,.timeline,.rn-grid,.flow,.form-grid,.doc-total,.mini-grid,.impact-grid,.logic-flow,.pipe{grid-template-columns:1fr}.hero h2{font-size:24px}.rowbar{grid-template-columns:1fr}.chart{gap:4px}.rx-selected{grid-template-columns:1fr}.rx-selected span{text-align:left}.rx-plot{gap:4px;overflow-x:auto;padding-bottom:2px}.rx-col{min-width:34px}.rx-summary{grid-template-columns:repeat(2,1fr)}.rx-head{align-items:flex-start;flex-direction:column}.rx-badge{margin-left:0}.toast{left:14px;right:14px;bottom:14px}.side{padding:14px 9px}.rn-head{align-items:flex-start;flex-direction:column}.rn-tabs{width:100%;margin-left:0}.rn-tab{flex:1}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand">
+        <strong>B2B Revenue Ops<br>Portfolio Demo</strong>
+        <small>실데이터 없이 운영 흐름을 재현한 공개용 샘플 앱</small>
+        <div class="sample"><i></i> synthetic data only</div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="foot">더블클릭으로 열리는 단일 HTML입니다. 지역법인명, 금액, 계약 조건, 담당자명은 모두 가상 데이터입니다.</div>
+    </aside>
+    <main class="main">
+      <header class="top">
+        <h1 id="title">대시보드</h1>
+        <span class="pill" id="scope">2026 샘플 마감</span>
+        <div class="sp"></div>
+        <input class="search" id="search" placeholder="현재 화면 검색" aria-label="현재 화면 검색">
+        <button class="ghost" id="clearSearch" type="button">초기화</button>
+        <span class="pill" id="resultCount">항목 집계</span>
+        <span class="pill">읽기 전용 데모</span>
+      </header>
+      <div class="wrap">
+        <div class="notice"><b>Synthetic data, real workflow complexity.</b> All entities, amounts, contracts, and logs are synthetic. Workflow complexity is modeled from real operating patterns.</div>
+        <div id="react-number-root"></div>
+        <div id="views"></div>
+      </div>
+    </main>
+  </div>
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="sheet-head"><div><h3 id="modalTitle">거래처 360</h3><p id="modalSub">제품, 원장, CRM, 계약을 한 거래처 축으로 묶은 샘플</p></div><button class="x" type="button" aria-label="닫기">x</button></div>
+      <div class="sheet-body" id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="react.production.min.js"></script>
+  <script src="react-dom.production.min.js"></script>
+  <script>
+    const KRW=n=>Number(n||0).toLocaleString("ko-KR");
+    const eok=n=>(Number(n||0)/100000000).toFixed(1)+"억";
+    const pct=n=>Number(n||0).toFixed(1)+"%";
+    const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+    const menus=[
+      ["현황·분석",[["dash","대시보드"],["forecast","매출 전망"],["trend","거래처 추이"]]],
+      ["영업관리",[["clients","거래처"],["crm","거래처 CRM"],["reps","담당자 현황"],["contracts","계약관리"],["sales","제품 영업"],["usage","사용 실적"]]],
+      ["수금·채권",[["billing","청구 문서 검증"],["payments","입금·수금"],["ar","미수"],["ledger","거래처장"]]],
+      ["파트너",[["agency","파트너·계약"],["settlement","파트너 정산"]]],
+      ["시스템",[["integrity","정합센터"],["journey","정합 개선 케이스"],["pipeline","데이터 파이프라인"],["db","DB 뷰어"],["api","API 콘솔"],["audit","감사로그"]]]
+    ];
+    const clients=[
+      {biz:"계정 A-01",type:"엔터프라이즈",region:"서울",rep:"담당 S-01",cx:"CX C-01",products:"Orion, Lumen, Atlas",rev:1280000000,cash:1220000000,ar:60000000,score:"A",agency:"파트너 P-01"},
+      {biz:"계정 B-02",type:"중견법인",region:"경기",rep:"담당 S-02",cx:"CX C-02",products:"Lumen, Nova",rev:740000000,cash:630000000,ar:110000000,score:"B",agency:"파트너 P-02"},
+      {biz:"계정 C-03",type:"지역법인",region:"강원",rep:"담당 S-03",cx:"CX C-03",products:"Orion",rev:510000000,cash:492000000,ar:18000000,score:"A",agency:"직판"},
+      {biz:"계정 D-04",type:"지역법인",region:"부산",rep:"담당 S-04",cx:"CX C-04",products:"Atlas, Orion",rev:360000000,cash:295000000,ar:65000000,score:"C",agency:"파트너 P-03"},
+      {biz:"계정 E-05",type:"중견법인",region:"대전",rep:"담당 S-05",cx:"CX C-01",products:"Orion, Prism",rev:980000000,cash:920000000,ar:60000000,score:"A",agency:"파트너 P-02"},
+      {biz:"계정 F-06",type:"지역법인",region:"대구",rep:"담당 S-02",cx:"CX C-04",products:"Nova",rev:210000000,cash:199000000,ar:11000000,score:"B",agency:"파트너 P-01"}
+    ];
+    const months=["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"];
+    const monthSales=[5.8,6.2,6.9,7.4,7.1,8.2,8.6,8.0,9.3,9.8,10.1,10.7];
+    const forecastSales=[6.4,6.7,7.2,7.8,8.1,8.5,9.0,8.7,9.5,10.2,10.8,11.4];
+    const payments=[
+      ["2026-06-03","계정 A-01","계정 A-01",42900000,"자동확정","Orion 5월"],
+      ["2026-06-05","계정 B-02 약칭","계정 B-02",18700000,"검토필요","입금자 약칭"],
+      ["2026-06-11","계정 C-03","계정 C-03",71500000,"자동확정","3개월 합산"],
+      ["2026-06-18","PARTNER P-04","파트너 P-04",12430000,"미귀속","비AR 채널"],
+      ["2026-06-21","계정 D-04 약칭","계정 D-04",22700000,"수동확정","분할 충당"],
+      ["2026-06-26","계정 E-05","계정 E-05",88400000,"자동확정","정기 입금"]
+    ];
+    const contracts=[
+      ["OR-2026-001","계정 A-01","Orion","직판","2026-01-01","정함없음","진행"],
+      ["LU-2026-014","계정 B-02","Lumen","파트너수수료","2026-02-15","2027-02-14","진행"],
+      ["AT-2026-003","계정 D-04","Atlas","바이리셀","2026-03-01","2026-12-31","진행"],
+      ["OR-2025-088","계정 E-05","Orion","파트너수수료","2025-08-01","정함없음","진행"],
+      ["NV-2026-009","계정 F-06","Nova","직판","2026-05-01","2027-04-30","검토"]
+    ];
+    const usage=[
+      ["계정 A-01","Orion",1240,1318,1401,1386,1452,1488],
+      ["계정 B-02","Lumen",420,438,441,458,466,472],
+      ["계정 C-03","Orion",812,790,768,744,701,688],
+      ["계정 D-04","Atlas",96,110,118,124,126,133],
+      ["계정 E-05","Prism",318,330,344,351,366,372],
+      ["계정 F-06","Nova",88,94,107,111,118,125]
+    ];
+    const crm=[
+      ["계정 A-01","갱신 협의","A","2026-06-21","단가 유지, Atlas 추가 검토"],
+      ["계정 B-02","수금 확인","B","2026-06-18","파트너 경유 입금 확인 필요"],
+      ["계정 C-03","사용량 감소","B","2026-06-12","최근 3개월 사용량 하락"],
+      ["계정 D-04","업셀 후보","A","2026-06-09","Orion 부서 확대 가능"],
+      ["계정 E-05","정기 리뷰","A","2026-06-03","담당자 변경"],
+      ["계정 F-06","신규 온보딩","B","2026-05-29","첫 청구 예정"]
+    ];
+    const settlement=[
+      ["파트너 P-01","Lumen",188000000,"7.0%",13160000,"메일 대기"],
+      ["파트너 P-02","Orion",244000000,"4.5%",10980000,"승인"],
+      ["파트너 P-03","Atlas",62000000,"9.0%",5580000,"검토"],
+      ["파트너 P-01","Nova",74000000,"6.5%",4810000,"승인"]
+    ];
+    const audit=[
+      ["09:12","입금 42건 적재","자동 후보 39건 생성","system"],
+      ["09:28","거래처명 후보 확정","계정 B-02 약칭 -> 계정 B-02","sales.ops"],
+      ["10:04","사용실적 확정","6월 Orion 6개 지역법인","cx.ops"],
+      ["10:31","파트너 예외요율 변경","파트너 P-03 Atlas 8.5% -> 9.0%","admin"],
+      ["11:07","CRM 비고 추가","계정 E-05 담당자 변경","sales.ops"],
+      ["11:40","월마감 리포트 생성","샘플 마감 2026-06","system"]
+    ];
+    const dbTables=[
+      ["clients","거래처 정본",1284,"거래처명, 종별, 담당자, 미수"],
+      ["billing_docs","청구 문서 발행",7842,"발행월, 제품, 공급가, 합계"],
+      ["usage_records","사용실적",18430,"지역법인, 제품, 월, 건수"],
+      ["payments","통장 거래내역",5921,"입금일, 입금자, 금액, 매칭상태"],
+      ["payment_alloc","청구입금 충당",4118,"입금별 매출채권 충당"],
+      ["opening_balances","전기잔액 앵커",1284,"거래처, 기준월, 실미수"],
+      ["manual_adjustments","수동교정",226,"조정사유, 증빙, 승인자"],
+      ["contracts","운영 계약",364,"CLM ID, 계약번호, 요율, 상태"],
+      ["integrity_cases","정합 원인 버킷",128,"원인, 근거, 판단, 조치"],
+      ["partner_rates","파트너 요율",312,"제품별, 기간별, 거래처별 예외"],
+      ["crm_notes","CRM 이력",2204,"상담, 이슈, 다음 액션"],
+      ["audit","감사 로그",663,"변경자, 변경 전후, 시각"]
+    ];
+    clients.push(
+      {biz:"계정 G-07",type:"중견법인",region:"광주",rep:"담당 S-01",cx:"CX C-03",products:"Orion, Lumen",rev:690000000,cash:602000000,ar:88000000,score:"B",agency:"파트너 P-02"},
+      {biz:"계정 H-08",type:"지역법인",region:"강원",rep:"담당 S-04",cx:"CX C-04",products:"Atlas",rev:185000000,cash:143000000,ar:42000000,score:"C",agency:"파트너 P-03"},
+      {biz:"계정 I-09",type:"기타법인",region:"인천",rep:"담당 S-05",cx:"CX C-02",products:"Prism, Atlas",rev:275000000,cash:250000000,ar:25000000,score:"B",agency:"직판"},
+      {biz:"계정 J-10",type:"지역법인",region:"경남",rep:"담당 S-03",cx:"CX C-01",products:"Nova, Lumen",rev:155000000,cash:151000000,ar:4000000,score:"A",agency:"파트너 P-01"}
+    );
+    payments.push(
+      ["2026-06-27","계정 G-07","계정 G-07",35600000,"검토필요","합산입금 분해"],
+      ["2026-06-28","계정 H-08","계정 H-08",9600000,"수동확정","Atlas 2개월"],
+      ["2026-06-29","계정 I-09","계정 I-09",17400000,"자동확정","Prism 정기"],
+      ["2026-06-30","계정 J-10","계정 J-10",12100000,"자동확정","Nova"]
+    );
+    contracts.push(
+      ["OR-2026-021","계정 G-07","Orion","파트너수수료","2026-04-01","2027-03-31","진행"],
+      ["AT-2026-017","계정 H-08","Atlas","바이리셀","2026-06-01","2026-12-31","검토"],
+      ["PR-2026-006","계정 I-09","Prism","직판","2026-02-01","정함없음","진행"],
+      ["LU-2026-029","계정 J-10","Lumen","파트너수수료","2026-06-15","2027-06-14","진행"]
+    );
+    usage.push(
+      ["계정 G-07","Orion",512,538,566,584,603,631],
+      ["계정 H-08","Atlas",44,51,58,63,69,73],
+      ["계정 I-09","Prism",221,236,244,251,265,279],
+      ["계정 J-10","Nova",52,58,61,67,71,76]
+    );
+    crm.push(
+      ["계정 G-07","입금 확인","B","2026-06-27","합산입금 분배 기준 확인"],
+      ["계정 H-08","계약 검토","C","2026-06-25","바이리셀 매입 조건 검토"],
+      ["계정 I-09","업셀 후보","B","2026-06-19","Atlas 사용량 증가"],
+      ["계정 J-10","신규 온보딩","A","2026-06-16","첫 월마감 제출 완료"]
+    );
+    settlement.push(
+      ["파트너 P-02","Orion",118000000,"4.5%",5310000,"메일 대기"],
+      ["파트너 P-03","Atlas",39000000,"9.0%",3510000,"검토"],
+      ["파트너 P-01","Lumen",45000000,"6.0%",2700000,"승인"]
+    );
+    const apiActionMessages={
+      "usage-confirm":"6월 사용실적 8개 행을 확정 상태로 검토했습니다.",
+      "usage-issue":"검증대기 1건과 Mock 승인 3건을 대조했습니다.",
+      "usage-review":"사용량 감소 계정 1건을 CRM 후속조치로 보냈습니다.",
+      "pay-match":"입금자 약칭 후보 3건을 자동매칭 큐에 올렸습니다.",
+      "pay-confirm":"검토필요 입금 1건을 수동확정 처리한 샘플입니다.",
+      "pay-alloc":"합산입금 2건의 FIFO 충당 미리보기를 만들었습니다.",
+      "settle-pdf":"파트너 정산서 PDF 미리보기를 생성했습니다.",
+      "settle-mail":"메일 발송대기 정산서 1건을 발송 큐에 올렸습니다.",
+      "settle-approve":"검토 완료 정산 2건을 승인 처리했습니다.",
+      "integrity-scan":"P1 정합 후보 2건을 다시 진단했습니다.",
+      "integrity-rule":"입금자 약칭 교정 룰 1건을 적용했습니다.",
+      "integrity-log":"처리 결과를 감사로그 샘플에 기록했습니다."
+    };
+    const clientProfiles=Object.fromEntries(clients.map((c,i)=>[c.biz,{brn:`SYN-${String(i+1).padStart(3,"0")}`,ceo:`담당 승인자 ${String(i+1).padStart(2,"0")}`,email:`billing-${c.biz.replace(/[^A-Z0-9]/g,"").toLowerCase()}@example.com`,address:`${c.region} 업무지구 ${i+1}동`,bizType:c.type}]));
+    const invoiceDrafts=[
+      {id:"INV-2026-0601",ym:"2026-06",issueDate:"2026-06-30",client:"계정 A-01",product:"Orion",supply:77000000,vat:7700000,status:"검증완료",attachment:true,issueNo:""},
+      {id:"INV-2026-0602",ym:"2026-06",issueDate:"2026-06-30",client:"계정 B-02",product:"Lumen",supply:18700000,vat:1870000,status:"초안",attachment:false,issueNo:""},
+      {id:"INV-2026-0603",ym:"2026-06",issueDate:"2026-06-30",client:"계정 D-04",product:"Atlas",supply:34900000,vat:3490000,status:"오류",attachment:true,issueNo:""},
+      {id:"INV-2026-0604",ym:"2026-06",issueDate:"2026-06-29",client:"계정 E-05",product:"Prism",supply:88400000,vat:8840000,status:"Mock승인",attachment:true,issueNo:"MOCK-20260629-004"}
+    ];
+    let selectedInvoiceId=invoiceDrafts[0].id;
+    const contractMeta=Object.fromEntries(contracts.map((r,i)=>[r[0],{rate:i%2?"6.5%":"직판",clm:i%3?`CLM-24-${String(180+i).padStart(5,"0")}`:"",approval:r[6]==="진행"?"승인완료":"검토중",renewal:r[5]==="정함없음"?"상시":"D-120",owner:r[1],memo:i%2?"요율 예외 확인":"표준 조건"}]));
+    let selectedContractNo=contracts[0][0];
+    const recognitionRules=[
+      {group:"사용량형",products:"Orion, Atlas",basis:"사용월 x 확정건수 x 단가",source:"usage_records",screens:"대시보드·전망·360·정산",guard:"청구 문서 검증행은 매출인식에서 제외"},
+      {group:"발행형",products:"Lumen, Prism",basis:"발행월 공급가",source:"billing_docs",screens:"대시보드·전망·거래처장",guard:"사용량은 수량 추적만 하고 매출 0원 처리"},
+      {group:"혼합/예외",products:"Nova",basis:"계약조건별 직판·파트너율 분리",source:"contracts + partner_rates",screens:"정산·계약관리·360",guard:"파트너 수수료와 바이리셀 매출을 별도 렌즈로 보존"}
+    ];
+    const integrityCases=[
+      {id:"IC-01",bucket:"원장 부재",client:"계정 B-02",amount:18600000,count:7,status:"검토필요",evidence:"회계원장에는 입금 7건이 있으나 거래처장 전기잔액 앵커가 없음",judgement:"마감 전 이월 스냅샷을 보강해야 계산미수와 실미수 비교 가능",action:"전기잔액 synthetic 앵커 생성 후 원장 재계산",audit:"AUD-PORT-101 · opening_balance seeded"},
+      {id:"IC-02",bucket:"필터 사각",client:"계정 E-05",amount:9200000,count:4,status:"진단중",evidence:"비영업 채널 코드가 기존 매출 필터에서 누락",judgement:"거래처 매출은 맞지만 제품군 집계에서 빠진 상태",action:"channel_scope 룰에 'non_sales_demo'를 명시하고 재집계",audit:"AUD-PORT-102 · channel rule patched"},
+      {id:"IC-03",bucket:"동명 거래처",client:"계정 A-01",amount:5400000,count:3,status:"수동확정",evidence:"입금자명이 'A01 운영센터'로 들어와 계정 A-01/A-11 후보가 동시 발생",judgement:"사업자 식별자와 담당자 메모를 근거로 계정 A-01에 확정",action:"입금자 alias 룰 추가 및 후보 점수 조정",audit:"AUD-PORT-103 · alias confirmed"},
+      {id:"IC-04",bucket:"합산입금",client:"계정 D-04",amount:31100000,count:2,status:"분해필요",evidence:"1건 입금이 3개 청구월 합계와 일치",judgement:"FIFO 자동충당 후 잔액만 수동 조정",action:"payment_alloc 3행 생성, 마지막 월은 부분충당",audit:"AUD-PORT-104 · split allocation"},
+      {id:"IC-05",bucket:"카드/CMS 수수료 차이",client:"계정 F-06",amount:740000,count:6,status:"검증완료",evidence:"입금액이 청구액보다 1.4% 낮게 반복 발생",judgement:"수수료 net 입금이므로 gross-up 조정이 필요",action:"수수료 조정행 자동 생성 후 원청구와 연결",audit:"AUD-PORT-105 · fee gross-up"},
+      {id:"IC-06",bucket:"발행월/사용월 시점차",client:"계정 C-03",amount:12900000,count:5,status:"구조잔차",evidence:"사용월 매출과 익월 발행 문서가 동시에 존재",judgement:"사용량형 제품은 발행 문서를 매출에서 제외해야 이중계상 방지",action:"recognition_basis='usage_month' 룰 고정",audit:"AUD-PORT-106 · double count guard"},
+      {id:"IC-07",bucket:"비영업 채널",client:"계정 J-10",amount:4300000,count:2,status:"검토",evidence:"무료 PoC/지원성 공급이 매출 후보로 유입",judgement:"영업 매출이 아닌 사용 추적 데이터",action:"매출 0원, 사용량만 보존",audit:"AUD-PORT-107 · non revenue tagged"},
+      {id:"IC-08",bucket:"사업자 전환",client:"계정 H-08",amount:16800000,count:4,status:"승인요청",evidence:"동일 운영 계정이 월중 사업자 식별자로 분리",judgement:"과거 청구는 이전 사업자, 사용량은 승계 계정으로 연결",action:"effective_date 기준 계정 매핑 생성",audit:"AUD-PORT-108 · entity split linked"}
+    ];
+    let selectedIntegrityId=integrityCases[0].id;
+    const paymentAllocCases=[
+      {id:"PAY-0610",date:"2026-06-10",payer:"A01 운영센터",client:"계정 A-01",amount:77200000,status:"자동후보",memo:"입금자명과 정본 거래처명이 다름",alloc:[["2026-04","Orion",29200000,"FIFO","확정"],["2026-05","Orion",31000000,"FIFO","확정"],["2026-06","Lumen",17000000,"부분충당","검토"]]},
+      {id:"PAY-0614",date:"2026-06-14",payer:"통합정산 BATCH-17",client:"계정 D-04",amount:53300000,status:"합산입금",memo:"두 거래처와 세 청구월 합계 후보",alloc:[["2026-03","Atlas",15800000,"수동분해","확정"],["2026-04","Atlas",20400000,"수동분해","확정"],["2026-05","Orion",17100000,"잔액충당","검토"]]},
+      {id:"PAY-0621",date:"2026-06-21",payer:"CMS 정산대행",client:"계정 F-06",amount:10926000,status:"수수료차이",memo:"청구액 대비 net 입금, 수수료 gross-up 필요",alloc:[["2026-06","Nova",11080000,"gross-up","수수료조정"],["2026-06","수수료 조정",-154000,"자동조정","완료"]]},
+      {id:"PAY-0628",date:"2026-06-28",payer:"미확인 입금자 742",client:"미귀속",amount:6700000,status:"미귀속",memo:"후보 점수 60점 미만",alloc:[["후보1","계정 B-02",6700000,"자동후보","검토"],["후보2","계정 E-05",6700000,"자동후보","검토"]]}
+    ];
+    let selectedPaymentCase=paymentAllocCases[0].id;
+    const releaseJourney=[
+      {tag:"R88",title:"미수 gap 대시보드",before:"synthetic gap 47.2억",after:"14.6억",problem:"계산미수와 실미수의 차이가 한 숫자로만 보임",cause:"전기잔액·입금귀속·시점차가 같은 버킷에 섞임",fix:"gap 원인을 8개 버킷으로 분리",verify:"거래처장 재계산과 감사로그 대조"},
+      {tag:"R93",title:"입금 FIFO 충당",before:"미귀속 612건",after:"138건",problem:"통장 입금 한 건이 여러 청구월에 걸쳐 있음",cause:"입금 테이블과 청구 테이블이 1:1처럼 처리됨",fix:"payment_alloc 팩트와 수동확정 상태 추가",verify:"입금별 펼침 패널로 월별 잔액 검증"},
+      {tag:"R98",title:"매출인식 룰 분리",before:"중복 후보 9.8억",after:"0.6억",problem:"사용량형과 발행형 제품이 같은 매출 렌즈에 섞임",cause:"발행월과 사용월이 동시에 집계됨",fix:"제품군별 recognition_basis 고정",verify:"대시보드·전망·360 동일 룰 스냅샷"},
+      {tag:"R102",title:"CLM 동기화",before:"계약번호 없음 84건",after:"11건",problem:"완료 계약과 운영 계약이 수동 파일로 분리됨",cause:"CLM ID, 계약번호, 거래처 정본 매핑이 없음",fix:"자동매칭·수동연결·번호 없는 항목 정리 큐 추가",verify:"계약 상세에서 CLM 추적값 확인"},
+      {tag:"R105",title:"구조적 잔차 분류",before:"잔차 8.4억",after:"1.3억",problem:"마감 후 남는 차이를 오류처럼만 표시",cause:"사업자 전환·비영업 채널·수수료 net 입금 등 정상 잔차가 존재",fix:"구조잔차 라벨과 근거 데이터 보존",verify:"감사로그에서 판단·조치·재계산 이력 확인"}
+    ];
+    const pipelineFlows=[
+      {source:"전자세금계산서 포털 export",table:"billing_docs",screen:"청구 문서 검증·거래처장·매출전망",key:"발행월, 공급가, mock 승인번호"},
+      {source:"통장 거래내역",table:"payments",screen:"입금·수금·미수·감사로그",key:"입금일, 입금자명, 금액"},
+      {source:"회계 원장 스냅샷",table:"opening_balances",screen:"거래처장·정합센터",key:"전기잔액, 계정코드, 기준일"},
+      {source:"사용실적 입력",table:"usage_records",screen:"사용실적·매출전망·360",key:"사용월, 제품, 건수"},
+      {source:"계약 API mock",table:"contracts",screen:"계약관리·파트너정산",key:"CLM ID, 계약번호, 요율"},
+      {source:"CRM 입력",table:"crm_notes",screen:"CRM·360·업무큐",key:"단계, 담당자, 후속조치"}
+    ];
+    const clmQueue=[
+      ["CLM-24-00191","계정 A-01","CT-2024-001","자동매칭","계약번호+거래처+제품 98점"],
+      ["CLM-24-00204","계정 D-04","CT-2025-014","수동연결","파트너 예외요율 확인"],
+      ["CLM-24-00218","계정 H-08","번호없음","정리필요","사업자 전환으로 문서명 불일치"],
+      ["완료계약 SYNC","계정 E-05","CT-2025-033","동기화완료","완료 계약을 운영 계약으로 반영"]
+    ];
+    const caseStudyStages=[
+      {phase:"01 AR 원장 앵커",problem:"계산미수와 실미수의 차이가 한 화면에서 설명되지 않음",cause:"전기잔액 없이 발행-입금만 누적",action:"opening_balances와 ar_snapshots로 월말 앵커 고정",verify:"원장 roll-forward 재계산",before:5840000000,after:1970000000},
+      {phase:"02 통장↔원장 지문 대사",problem:"통장에는 있는데 매출채권 원장에는 없는 입금 후보",cause:"필터 사각, 다른 계정, 통장 채널 누락",action:"날짜+금액+입금자 fingerprint로 payments와 ledger_receipts 대사",verify:"원장 부재/필터 사각 버킷 분리",before:1970000000,after:760000000},
+      {phase:"03 입금자명 정규화",problem:"입금자명이 정본 거래처와 다르거나 동명이인 후보가 생김",cause:"약칭, 운영센터명, 통합정산명 혼재",action:"alias 룰과 후보 점수, 수동확정 영속화",verify:"payer_map 변경이 감사로그에 남음",before:760000000,after:310000000},
+      {phase:"04 충당·보정 영속화",problem:"합산입금과 수수료 차감이 다음 재적재 때 되돌아감",cause:"수동 교정이 화면 상태에만 남음",action:"payment_alloc, manual_adjustments, fee_grossup fact로 저장",verify:"재계산 후 같은 gap 재현",before:310000000,after:88000000},
+      {phase:"05 구조 잔차 라벨링",problem:"정상적인 시점차까지 오류처럼 보임",cause:"사용월/발행월, 비영업 채널, 사업자 전환이 같은 잔차에 섞임",action:"recognition_basis와 structural_residual 라벨 고정",verify:"잔여 gap이 원인 버킷별로 설명됨",before:88000000,after:24000000}
+    ];
+    const partnerRateRules=[
+      ["기본요율","파트너 P-01","Lumen","7.0%","계약 시작일 기준"],
+      ["제품별 요율","파트너 P-02","Orion","4.5%","제품 라인별 기본값"],
+      ["거래처 예외","파트너 P-03","Atlas","9.0%","계정 D-04만 적용"],
+      ["입금 기준 정산","전체","전체","FIFO 후 공급가 x 요율","미수·미입금 청구 제외"]
+    ];
+    const apiCatalog=[
+      {path:"/api/dashboard/summary",method:"GET",module:"현황",label:"대시보드 KPI",latency:42,response:()=>({totals:numberTotals(),queues:4,closeYm:"2026-06",revenueRecognition:"issued_or_usage"})},
+      {path:"/api/revenue/monthly",method:"GET",module:"현황",label:"월별 매출 추이",latency:36,response:()=>months.map((month,i)=>({month,actual:monthSales[i],forecast:forecastSales[i]}))},
+      {path:"/api/forecast",method:"GET",module:"현황",label:"매출 전망",latency:58,response:()=>({history:months.map((month,i)=>({month,value:monthSales[i]})),forecast:months.map((month,i)=>({month,value:forecastSales[i]})),events:[["2026-07","계정 D-04","업셀",85000000],["2026-09","계정 C-03","감소",-22000000]]})},
+      {path:"/api/revenue/recognition-rules",method:"GET",module:"현황",label:"매출인식 룰",latency:40,response:()=>recognitionRules},
+      {path:"/api/tax-invoices",method:"GET",module:"청구검증",label:"청구 문서 초안",latency:64,response:()=>invoiceDrafts},
+      {path:"/api/tax-invoices/validate",method:"POST",module:"청구검증",label:"Mock 검증",latency:91,response:p=>({target:p.id||selectedInvoiceId,passed:invoiceDrafts.filter(i=>i.status!=="Mock승인").length-1,warnings:["거래명세서 미첨부 1건","담당자 확인 1건"]})},
+      {path:"/api/tax-invoices/issue",method:"POST",module:"청구검증",label:"Mock 승인 처리",latency:132,response:p=>({issued:p.ids||[selectedInvoiceId],provider:"mock-tax",sentAt:new Date().toISOString()})},
+      {path:"/api/clients",method:"GET",module:"영업",label:"거래처 목록",latency:61,response:()=>clients.map(c=>({...c,products:c.products.split(",").map(v=>v.trim())}))},
+      {path:"/api/client/360",method:"GET",module:"영업",label:"거래처 360",latency:74,response:p=>client360Payload(p.biz||clients[0].biz)},
+      {path:"/api/crm/pipeline",method:"GET",module:"영업",label:"CRM 파이프라인",latency:47,response:()=>crm.map(r=>({client:r[0],stage:r[1],grade:r[2],lastTouch:r[3],note:r[4]}))},
+      {path:"/api/reps/status",method:"GET",module:"영업",label:"담당자 현황",latency:44,response:()=>["담당 S-01","담당 S-02","담당 S-03","담당 S-04","담당 S-05"].map(rep=>({rep,clients:clients.filter(c=>c.rep===rep).length,revenue:clients.filter(c=>c.rep===rep).reduce((s,c)=>s+c.rev,0)}))},
+      {path:"/api/contracts",method:"GET",module:"영업",label:"계약관리",latency:52,response:()=>contracts.map(r=>({contractNo:r[0],client:r[1],product:r[2],dealType:r[3],start:r[4],end:r[5],status:r[6],meta:contractMeta[r[0]]}))},
+      {path:"/api/contracts/save",method:"POST",module:"영업",label:"계약 저장",latency:104,response:p=>({saved:p.contractNo||"new",status:"draft_saved",clm:p.clm||""})},
+      {path:"/api/contracts/approve",method:"POST",module:"영업",label:"승인 요청",latency:118,response:p=>({contractNo:p.contractNo||selectedContractNo,approval:"requested",trace:`CLM-${Date.now().toString(36).toUpperCase()}`})},
+      {path:"/api/sales/products",method:"GET",module:"영업",label:"제품 영업",latency:49,response:()=>productStats()},
+      {path:"/api/usage/matrix",method:"GET",module:"영업",label:"사용실적",latency:57,response:()=>usage.map(r=>({client:r[0],product:r[1],months:r.slice(2)}))},
+      {path:"/api/payments",method:"GET",module:"수금",label:"입금·수금",latency:63,response:()=>payments.map(p=>({dt:p[0],payer:p[1],client:p[2],amount:p[3],status:p[4],memo:p[5]}))},
+      {path:"/api/payment-alloc",method:"GET",module:"수금",label:"청구입금 충당",latency:66,response:()=>payments.slice(0,6).map((p,i)=>({paymentDt:p[0],client:p[2],invoiceYm:`2026-0${(i%6)+1}`,amount:Math.round(p[3]*.72),method:i%2?"manual":"fifo"}))},
+      {path:"/api/payments/allocations",method:"GET",module:"수금",label:"입금 충당 상세",latency:69,response:()=>paymentAllocCases},
+      {path:"/api/ar/aging",method:"GET",module:"수금",label:"미수 Aging",latency:45,response:()=>clients.map(c=>({client:c.biz,ar:c.ar,calcAr:c.ar+Math.round(c.ar*.08),gap:Math.round(c.ar*.08),bucket:c.ar>80000000?"90+":"0-60"}))},
+      {path:"/api/ledger",method:"GET",module:"수금",label:"거래처장",latency:71,response:p=>({client:p.biz||clients[0].biz,rows:ledgerModel(clients.find(c=>c.biz===(p.biz||clients[0].biz))||clients[0])})},
+      {path:"/api/partners",method:"GET",module:"파트너",label:"파트너 계약",latency:46,response:()=>[...new Set(settlement.map(r=>r[0]))].map(name=>({partner:name,products:[...new Set(settlement.filter(r=>r[0]===name).map(r=>r[1]))],status:"active"}))},
+      {path:"/api/settlement",method:"GET",module:"파트너",label:"파트너 정산",latency:69,response:()=>settlement.map(r=>({partner:r[0],product:r[1],baseRevenue:r[2],rate:r[3],fee:r[4],status:r[5]}))},
+      {path:"/api/integrity/checks",method:"GET",module:"시스템",label:"정합 체크",latency:88,response:()=>({score:93.4,checks:[["거래처 연결",98],["입금 귀속",91],["제품 분류",96],["원장 일치",88],["요율 완성",94]],queue:4})},
+      {path:"/api/integrity/cases",method:"GET",module:"시스템",label:"정합 원인 버킷",latency:77,response:()=>integrityCases},
+      {path:"/api/case-study/reconciliation",method:"GET",module:"시스템",label:"정합 개선 케이스",latency:62,response:()=>caseStudyStages},
+      {path:"/api/release-journey",method:"GET",module:"시스템",label:"개선 여정",latency:45,response:()=>releaseJourney},
+      {path:"/api/pipeline/map",method:"GET",module:"시스템",label:"데이터 파이프라인",latency:54,response:()=>pipelineFlows},
+      {path:"/api/settlement/rate-rules",method:"GET",module:"파트너",label:"정산 요율 룰",latency:50,response:()=>partnerRateRules.map(r=>({layer:r[0],partner:r[1],product:r[2],rate:r[3],basis:r[4]}))},
+      {path:"/api/db/tables",method:"GET",module:"시스템",label:"DB 테이블",latency:39,response:()=>dbTables.map(r=>({name:r[0],description:r[1],rows:r[2],columns:r[3]}))},
+      {path:"/api/audit",method:"GET",module:"시스템",label:"감사로그",latency:34,response:()=>audit.map(r=>({time:r[0],event:r[1],body:r[2],actor:r[3]}))},
+      {path:"/api/actions/run",method:"POST",module:"시스템",label:"업무 액션",latency:95,response:p=>({action:p.action,message:apiActionMessages[p.action]||"샘플 액션을 처리했습니다.",trace:`ACT-${Date.now().toString(36).toUpperCase()}`,audit:"queued"})}
+    ];
+    function navHTML(){return menus.map(g=>`<h4>${g[0]}</h4>${g[1].map(m=>`<button type="button" data-view="${m[0]}"><span class="ico"></span>${m[1]}</button>`).join("")}`).join("");}
+    function status(s){let c=["자동확정","승인","진행","정상","A","증가","확대","업셀","신규","수동확정","완료","검증완료","Mock승인","승인완료","확정","자동매칭","동기화완료","적용완료","지문일치","영속화"].includes(s)?"ok":["검토필요","검토","메일 대기","B","입금 확인","계약 검토","초안","검증대기","승인요청","진단중","분해필요","자동후보","합산입금","수수료차이","정리필요","검증중","후보"].includes(s)?"wait":["미귀속","위험","C","감소","사용량 감소","오류","보류"].includes(s)?"risk":"info";return `<span class="status ${c}">${s}</span>`;}
+    function accountKey(text){const m=String(text||"").match(/계정\s+[A-Z]-\d{2}/);return m?m[0].replace(/\s+/g," "):String(text||"").trim();}
+    function table(headers,rows){return `<div class="tw" tabindex="0"><table data-sortable="1"><thead><tr>${headers.map((h,i)=>{const label=Array.isArray(h)?h[0]:h, cls=Array.isArray(h)?h[1]||"":"";return `<th scope="col" class="${cls}"><button class="sort-btn" type="button" data-sort-index="${i}" aria-label="${label} 정렬">${label}</button></th>`;}).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;}
+    function actionbar(items){return `<div class="actionbar">${items.map(([id,label])=>`<button class="mini-btn" type="button" data-action="${id}">${label}</button>`).join("")}</div>`;}
+    function kpis(){let rev=clients.reduce((s,c)=>s+c.rev,0), cash=clients.reduce((s,c)=>s+c.cash,0), ar=clients.reduce((s,c)=>s+c.ar,0);return `<section class="grid g4"><div class="kpi" data-jump="forecast" tabindex="0" role="button" aria-label="매출 전망으로 이동"><div class="v">${eok(rev)}</div><div class="k">매출인식</div><div class="d">발행 기준 상품 + 사용월 기준 상품</div></div><div class="kpi" data-jump="payments" tabindex="0" role="button" aria-label="입금 수금으로 이동"><div class="v">${eok(cash)}</div><div class="k">수금</div><div class="d">은행 거래내역 귀속 기준</div></div><div class="kpi warn" data-jump="ar" tabindex="0" role="button" aria-label="미수 화면으로 이동"><div class="v">${eok(ar)}</div><div class="k">실미수</div><div class="d">거래처별 스냅샷과 원장 비교</div></div><div class="kpi" data-jump="ledger" tabindex="0" role="button" aria-label="거래처장으로 이동"><div class="v">${pct(cash/rev*100)}</div><div class="k">회수율</div><div class="d">누적 매출 대비 회수 금액</div></div></section>`;}
+    function impactCards(){
+      const first=caseStudyStages[0], last=caseStudyStages[caseStudyStages.length-1];
+      const cards=[
+        ["unexplained gap",`${eok(first.before)} → ${eok(last.after)}`,"계산미수와 실미수의 불명확 잔차를 구조잔차로 분류"],
+        ["cash attribution","66% → 94%","입금자 alias, 원장 지문, FIFO 충당으로 귀속률 개선"],
+        ["root causes","8 buckets","원장 부재·필터 사각·동명 거래처·합산입금·수수료 차이 분리"],
+        ["auditability","persistent ops","수동교정·충당·판단 근거·재계산 로그를 같은 거래처 축에 영속화"]
+      ];
+      return `<section class="impact-grid" aria-label="정합 개선 요약">${cards.map(c=>`<div class="impact-card" data-jump="journey" tabindex="0" role="button" aria-label="정합 개선 케이스로 이동"><span class="tag">${c[0]}</span><b>${c[1]}</b><span>${c[2]}</span><small>synthetic case metric · 실제값 아님</small></div>`).join("")}</section>`;
+    }
+    function portfolioContextPanel(){
+      const role=[
+        ["설계 범위","데이터 모델링 · 로컬 백엔드 · 단일 HTML UI · 정합 로직 · 감사 흐름"],
+        ["기술 스택","Python stdlib backend · SQLite · React/htm · no build · local-first"],
+        ["공개 데모","Public demo: anonymized workflow replica · Internal operational data excluded"],
+        ["수치 기준","공개용 익명 시나리오이며, 구조와 해결 방식만 재현"]
+      ];
+      return `<section class="panel" style="margin-top:14px"><h3>포트폴리오 범위와 역할</h3><div class="mini-grid">${role.map(r=>`<div class="mini-card"><b>${r[0]}</b><span>${r[1]}</span></div>`).join("")}</div></section>`;
+    }
+    function caseStudyPanel(compact=false){
+      const first=caseStudyStages[0], last=caseStudyStages[caseStudyStages.length-1], solved=(1-last.after/first.before)*100;
+      const cards=[["Before",eok(first.before),"계산미수 vs 실미수 설명 불가"],["After",eok(last.after),`${pct(solved)} 해소 · 잔여는 버킷화`],["핵심 조치",caseStudyStages.length,"AR 앵커·지문대사·교정 영속화"],["검증",integrityCases.length,"원인 버킷 + 감사로그"]];
+      const rows=caseStudyStages.map(s=>`<tr class="journey-row" data-jump="journey" tabindex="0" role="button"><td><b>${s.phase}</b></td><td>${s.problem}</td><td>${s.action}</td><td class="n">${eok(s.before)} → ${eok(s.after)}</td><td>${s.verify}</td></tr>`);
+      return `<section class="panel" style="margin-top:14px"><h3>숫자가 맞지 않는 원인을 추적한 과정</h3><div class="notice" style="margin:0 0 12px">문제 → 원인 → 조치 → 검증 흐름으로, 애매한 숫자를 설명 가능한 원장·충당·감사 모델로 바꾼 synthetic case study입니다. 카드와 행을 누르면 전체 여정으로 이동합니다.</div><div class="mini-grid">${cards.map(c=>`<div class="mini-card" data-jump="journey" tabindex="0" role="button" aria-label="정합 개선 케이스로 이동"><b>${c[0]} · ${c[1]}</b><span>${c[2]}</span></div>`).join("")}</div>${compact?"":table(["단계","문제","조치",["Before → After","n"],"검증"],rows)}</section>`;
+    }
+    function recognitionRulesPanel(){
+      return `<section class="panel" style="margin-top:14px"><h3>제품별 매출인식 룰</h3><div class="notice" style="margin:0 0 12px">대시보드, 매출전망, 거래처360, 파트너정산은 같은 recognition_basis를 공유합니다. 발행형과 사용량형을 섞어도 이중계상 방지 룰이 먼저 적용됩니다.</div>${table(["제품군","제품","인식 기준","원천 테이블","공유 화면","이중계상 방지"],recognitionRules.map(r=>`<tr><td>${r.group}</td><td>${r.products}</td><td>${r.basis}</td><td>${r.source}</td><td>${r.screens}</td><td>${r.guard}</td></tr>`))}</section>`;
+    }
+    function selectedIntegrity(){return integrityCases.find(c=>c.id===selectedIntegrityId)||integrityCases[0];}
+    function integrityBucketTable(){
+      return table(["원인 버킷","거래처",["잔차","n"],["건수","n"],"상태"],integrityCases.map(c=>`<tr class="case-row${c.id===selectedIntegrityId?" on":""}" data-case="${c.id}" tabindex="0" role="button"><td>${c.bucket}</td><td>${c.client}</td><td class="n">${KRW(c.amount)}</td><td class="n">${c.count}</td><td>${status(c.status)}</td></tr>`));
+    }
+    function integrityCaseDetail(c=selectedIntegrity()){
+      const steps=[["근거 데이터",c.evidence],["판단",c.judgement],["조치",c.action],["감사로그",c.audit]];
+      const evidenceRows=[["source_row",`${c.client} · ${c.bucket}`,KRW(c.amount),"지문일치"],["decision",c.judgement,"-","검증중"],["write_back",c.action,"-","적용완료"]];
+      return `<div class="doc-preview"><div class="doc-head"><div><b>${c.bucket}</b><span>${c.id} · ${c.client} · ${status(c.status)}</span></div><div><span>synthetic 잔차</span><b>${KRW(c.amount)}</b></div></div><div class="logic-flow">${steps.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>${table(["근거 타입","값","금액","판정"],evidenceRows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td>${status(r[3])}</td></tr>`))}</div>`;
+    }
+    function integrityCasePanel(){
+      return `<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>원인 버킷</h3>${integrityBucketTable()}</div><div class="panel"><h3>처리 흐름</h3><div id="integrityCaseDetail">${integrityCaseDetail()}</div></div></section>`;
+    }
+    function integrityRootCausePanel(){
+      const total=integrityCases.reduce((s,c)=>s+c.amount,0);
+      return `<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>통장↔원장 지문 대사</h3>${table(["대사 단계",["대상","n"],["금액","n"],"판정"],[["날짜+금액 fingerprint",1842,12940000000,"지문일치"],["입금자 alias 후보",316,860000000,"검증중"],["원장 부재 후보",21,270000000,"검토필요"],["구조잔차 확정",8,total,"영속화"]].map(r=>`<tr><td>${r[0]}</td><td class="n">${KRW(r[1])}</td><td class="n">${KRW(r[2])}</td><td>${status(r[3])}</td></tr>`))}</div><div class="panel"><h3>잔여 원인 분포</h3><div class="bars">${integrityCases.map(c=>`<div class="rowbar"><span>${c.bucket}</span><div class="track"><div class="fill" style="width:${Math.max(8,Math.round(c.amount/total*100))}%"></div></div><b>${eok(c.amount)}</b></div>`).join("")}</div></div></section>`;
+    }
+    function selectedPaymentAlloc(){return paymentAllocCases.find(p=>p.id===selectedPaymentCase)||paymentAllocCases[0];}
+    function paymentCandidates(p=selectedPaymentAlloc()){
+      const map={
+        "PAY-0610":[["계정 A-01","입금자 alias + 금액합","97","자동후보"],["계정 A-11","동명 운영센터","62","보류"]],
+        "PAY-0614":[["계정 D-04","3개 청구월 합계",91,"합산입금"],["계정 G-07","동일 금액 일부",74,"후보"]],
+        "PAY-0621":[["계정 F-06","net÷(1-수수료율)=청구액",99,"수수료차이"],["미귀속","금액 단독 후보",41,"보류"]],
+        "PAY-0628":[["계정 B-02","금액 유사",58,"후보"],["계정 E-05","월말 반복입금",51,"후보"]]
+      };
+      return map[p.id]||[];
+    }
+    function paymentAllocTable(){
+      return table(["입금ID","입금일","입금자명","추천 거래처",["금액","n"],"상태","비고"],paymentAllocCases.map(p=>`<tr class="payment-case-row${p.id===selectedPaymentCase?" on":""}" data-payment-case="${p.id}" tabindex="0" role="button"><td>${p.id}</td><td>${p.date}</td><td>${p.payer}</td><td>${p.client}</td><td class="n">${KRW(p.amount)}</td><td>${status(p.status)}</td><td>${p.memo}</td></tr>`));
+    }
+    function paymentAllocDetail(p=selectedPaymentAlloc()){
+      const raw=`${p.date} | ${p.payer} | 입금 ${KRW(p.amount)} | memo:${p.memo}`;
+      const candidates=paymentCandidates(p);
+      return `<div class="doc-preview"><div class="doc-head"><div><b>${p.id} 충당 상세</b><span>${p.memo}</span></div><div><span>입금액</span><b>${KRW(p.amount)}</b></div></div><div class="mini-grid"><div class="mini-card"><b>입금 원문</b><span>${raw}</span></div><div class="mini-card"><b>자동 후보</b><span>${candidates[0]?`${candidates[0][0]} · ${candidates[0][2]}점`:"후보 없음"}</span></div><div class="mini-card"><b>수동 확정</b><span>${p.status==="자동후보"?"대기":p.status==="미귀속"?"미확정":"확정 필요"}</span></div><div class="mini-card"><b>감사로그</b><span>AUD-${p.id} · 후보/충당 변경 추적</span></div></div>${table(["후보 거래처","후보 근거",["점수","n"],"상태"],candidates.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td>${status(r[3])}</td></tr>`))}${table(["청구월/후보","제품·거래처",["충당액","n"],"방식","상태"],p.alloc.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td><td class="n">${KRW(a[2])}</td><td>${a[3]}</td><td>${status(a[4])}</td></tr>`))}</div>`;
+    }
+    function paymentAllocPanel(){
+      return `<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>입금별 충당 케이스</h3>${paymentAllocTable()}</div><div class="panel"><h3>행 펼침 상세</h3><div id="paymentAllocDetail">${paymentAllocDetail()}</div></div></section>`;
+    }
+    function clmQueuePanel(){
+      return `<section class="panel" style="margin-top:14px"><h3>CLM 매칭 큐</h3>${table(["CLM ID","거래처","운영 계약번호","처리","근거"],clmQueue.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${status(r[3])}</td><td>${r[4]}</td></tr>`))}</section>`;
+    }
+    function partnerSettlementRulesPanel(){
+      return `<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>정산 요율 레이어</h3>${table(["레이어","파트너","제품","요율","적용 기준"],partnerRateRules.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`))}</div><div class="panel"><h3>입금 기준 정산 흐름</h3><div class="logic-flow"><div><b>1. 입금 확인</b><span>payments에서 실제 수금된 금액만 후보화</span></div><div><b>2. FIFO 충당</b><span>payment_alloc으로 청구월·제품별 공급가 배분</span></div><div><b>3. 요율 선택</b><span>거래처 예외 > 제품별 > 기본요율</span></div><div><b>4. 감사</b><span>정산서, 메일, 승인 로그 보존</span></div></div></div></section>`;
+    }
+    function journeyView(){
+      return `<section class="grid g4">${[["정합 개선",releaseJourney.length,"R88~R105 synthetic"],["잔차 축소","58.4억 -> 0.2억","실제값 아님"],["주요 원인",integrityCases.length,"버킷 분류"],["검증 방식",4,"원장·API·감사로그"]].map(x=>`<div class="kpi"><div class="v">${x[1]}</div><div class="k">${x[0]}</div><div class="d">${x[2]}</div></div>`).join("")}</section>${caseStudyPanel()}<section class="panel" style="margin-top:14px"><h3>Reconciliation Case Study</h3>${table(["릴리스","문제","원인","조치","검증","효과"],releaseJourney.map(r=>`<tr class="journey-row"><td><b>${r.tag}</b><br>${r.title}</td><td>${r.problem}</td><td>${r.cause}</td><td>${r.fix}</td><td>${r.verify}</td><td>${r.before}<br>${r.after}</td></tr>`))}</section>`;
+    }
+    function pipelineView(){
+      return `<section class="grid g3"><div class="hero"><div class="eyebrow">DATA PIPELINE MAP</div><h2>외부 파일이 아니라 테이블, API, 화면 책임으로 쪼갠 데모</h2><p>전자세금계산서, 통장거래, 회계원장, 사용실적, 계약, CRM 입력을 별도 fact/source로 보존하고 거래처 축에서 다시 조립합니다.</p></div><div class="panel"><h3>주요 테이블</h3><div class="pipe">${pipelineFlows.slice(0,6).map(f=>`<div class="box"><b>${f.table}</b><span>${f.source}<br>${f.key}</span></div>`).join("")}</div></div></section><section class="panel" style="margin-top:14px"><h3>Public demo vs internal system</h3><div class="mini-grid"><div class="mini-card"><b>Public demo</b><span>익명 데이터와 mock API로 업무 구조만 재현</span></div><div class="mini-card"><b>Internal system</b><span>실제 운영 데이터, API 키, 파일명, 거래처명은 제외</span></div><div class="mini-card"><b>Local-first</b><span>단일 로컬 앱으로 실행·검증 가능한 구조</span></div><div class="mini-card"><b>Audit trail</b><span>정합 판단과 수동 조치를 이력으로 보존</span></div></div></section><section class="panel" style="margin-top:14px"><h3>원천 -> 테이블 -> 화면</h3>${table(["원천","테이블","사용 화면","핵심 키"],pipelineFlows.map(f=>`<tr class="pipeline-row"><td>${f.source}</td><td>${f.table}</td><td>${f.screen}</td><td>${f.key}</td></tr>`))}<div class="actionbar" style="margin-top:12px"><button class="mini-btn" type="button" data-jump="db">DB 뷰어로 보기</button><button class="mini-btn" type="button" data-jump="api">API 콘솔로 보기</button></div></section>`;
+    }
+    function viewLabel(id){const item=menus.flatMap(g=>g[1]).find(m=>m[0]===id);return item?item[1]:"대시보드";}
+    function emptyRow(colspan,text){return `<tr><td class="empty" colspan="${colspan}">${text}</td></tr>`;}
+    function productStats(){
+      return [...new Set(clients.flatMap(c=>c.products.split(",").map(v=>v.trim())))].map(product=>{
+        const linked=clients.filter(c=>c.products.split(",").map(v=>v.trim()).includes(product));
+        const rev=linked.reduce((s,c)=>s+c.rev/Math.max(1,c.products.split(",").length),0);
+        const ar=linked.reduce((s,c)=>s+c.ar/Math.max(1,c.products.split(",").length),0);
+        const use=usage.filter(r=>r[1]===product).reduce((s,r)=>s+r.slice(2).reduce((a,v)=>a+v,0),0);
+        return {product,clients:linked.length,rev,ar,use,penetration:Math.min(96,Math.round(linked.length/clients.length*100+use/900))};
+      }).sort((a,b)=>b.rev-a.rev);
+    }
+    function dashboardOps(){
+      const queue=[
+        ["미귀속 입금","파트너 P-04","후보 없음","정합센터","integrity"],
+        ["합산입금","계정 G-07","청구 2건 분배","입금·수금","payments"],
+        ["계약 검토","계정 H-08","바이리셀 조건 확인","제품 계약","contracts"],
+        ["사용량 감소","계정 C-03","원인 확인 필요","사용 실적","usage"]
+      ];
+      const flow=[
+        ["입금 원문","은행 적요·금액·계좌를 원문으로 보존"],
+        ["후보 거래처","정본명·약칭·입금자 alias 점수화"],
+        ["FIFO/수동 충당","청구월별 배분과 수동확정 영속화"],
+        ["거래처장 반영","입금·발행·조정이 잔액에 즉시 연결"],
+        ["실미수 gap","계산미수와 실미수 차이를 거래처별 표시"],
+        ["원인 버킷","정합센터에서 구조 원인으로 분류"],
+        ["감사로그","근거·판단·조치·재계산 기록 보존"]
+      ];
+      return `<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>업무 처리 큐</h3>${table(["우선순위","대상","근거","이동"],queue.map((r,i)=>`<tr class="jump-row" data-jump="${r[4]}" tabindex="0" role="button" aria-label="${r[3]} 화면으로 이동"><td>P${i+1}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`))}</div><div class="panel"><h3>데모 커버리지</h3>${table(["영역",["샘플","n"],"연결 데이터","상태"],[["거래처",clients.length,"계약·입금·사용량·CRM","완료"],["입금",payments.length,"입금자·추천거래처·충당","검토필요"],["계약",contracts.length,"직판·수수료·바이리셀","완료"],["사용실적",usage.length,"6개월 입력·확정","완료"],["감사로그",audit.length,"변경 전후 Diff","완료"]].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td>${r[2]}</td><td>${status(r[3])}</td></tr>`))}</div></section><section class="panel" style="margin-top:14px"><h3>입금에서 감사로그까지</h3><div class="flow">${flow.map((f,i)=>`<div class="step"><i>${i+1}</i><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")}</div></section>${apiHealthPanel()}`;
+    }
+    function dbPreview(name){
+      const previews={
+        clients:table(["거래처","종별","담당",["미수","n"]],clients.slice(0,5).map(c=>`<tr><td>${c.biz}</td><td>${c.type}</td><td>${c.rep}</td><td class="n">${KRW(c.ar)}</td></tr>`)),
+        billing_docs:table(["발행월","거래처","제품",["공급가","n"]],contracts.slice(0,5).map((r,i)=>`<tr><td>2026-0${(i%6)+1}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${KRW((i+2)*17500000)}</td></tr>`)),
+        usage_records:table(["지역법인","제품",["4월","n"],["5월","n"],["6월","n"]],usage.slice(0,5).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${KRW(r[5])}</td><td class="n">${KRW(r[6])}</td><td class="n">${KRW(r[7])}</td></tr>`)),
+        payments:table(["일자","입금자","거래처",["금액","n"],"상태"],payments.slice(0,5).map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td><td class="n">${KRW(p[3])}</td><td>${status(p[4])}</td></tr>`)),
+        payment_alloc:table(["입금ID","충당월","제품/후보",["충당액","n"],"방식"],paymentAllocCases.flatMap(p=>p.alloc.map(a=>`<tr><td>${p.id}</td><td>${a[0]}</td><td>${a[1]}</td><td class="n">${KRW(a[2])}</td><td>${a[3]}</td></tr>`)).slice(0,8)),
+        opening_balances:table(["거래처","기준월",["전기잔액","n"],"근거"],clients.slice(0,5).map(c=>`<tr><td>${c.biz}</td><td>2026-06</td><td class="n">${KRW(Math.round(c.ar*.64))}</td><td>synthetic anchor</td></tr>`)),
+        manual_adjustments:table(["일자","거래처","사유",["금액","n"],"승인"],clients.slice(0,5).map((c,i)=>`<tr><td>2026-06-${String(18+i).padStart(2,"0")}</td><td>${c.biz}</td><td>${["합산입금 분해","수수료 gross-up","시점차 보정","사업자 전환","비영업 채널"][i]}</td><td class="n">${KRW(Math.round(c.ar*.06))}</td><td>${status(i%2?"검토":"승인완료")}</td></tr>`)),
+        contracts:table(["계약번호","거래처","제품","CLM","상태"],contracts.slice(0,6).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${(contractMeta[r[0]]||{}).clm||"미연결"}</td><td>${status(r[6])}</td></tr>`)),
+        integrity_cases:table(["원인","거래처",["잔차","n"],"조치"],integrityCases.map(c=>`<tr><td>${c.bucket}</td><td>${c.client}</td><td class="n">${KRW(c.amount)}</td><td>${c.action}</td></tr>`)),
+        partner_rates:table(["파트너","제품","요율",["정산액","n"]],settlement.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[3]}</td><td class="n">${KRW(r[4])}</td></tr>`)),
+        crm_notes:table(["일자","거래처","단계","메모"],crm.slice(0,5).map(r=>`<tr><td>${r[3]}</td><td>${r[0]}</td><td>${status(r[1])}</td><td>${r[4]}</td></tr>`)),
+        audit:table(["시각","이벤트","내용","사용자"],audit.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`))
+      };
+      return previews[name]||previews.clients;
+    }
+    function ledgerModel(c){
+      const products=c.products.split(",").map(v=>v.trim()), opening=Math.max(0,Math.round(c.ar*.64));
+      const usageRev=Math.round(c.rev*.032), issuedRev=Math.round(c.rev*.057), feeCredit=Math.max(120000,Math.round(c.ar*.018)), manualDebit=Math.round(c.ar*.06);
+      const pay1=Math.min(Math.round(c.cash*.042),opening+usageRev), pay2=Math.min(Math.round(c.cash*.031),Math.max(0,opening+usageRev+issuedRev-pay1));
+      let bal=opening;
+      const rows=[
+        ["2026-06-01","전기잔액","전월 실미수 앵커",0,0,bal,"opening_balances","마감 기준 실미수"],
+        ["2026-06-04","사용매출",`${products[0]} 5월 사용량 x 단가`,usageRev,0,bal+=usageRev,"usage_records","사용월 기준 제품군"],
+        ["2026-06-07","입금","입금자명 alias 자동후보",0,pay1,bal-=pay1,"payments + payment_alloc","FIFO 2개 월 충당"],
+        ["2026-06-09","수수료보정","카드/CMS net 입금 gross-up",0,feeCredit,bal-=feeCredit,"fee_grossup","수수료 차감 phantom 미수 제거"],
+        ["2026-06-12","발행",`${products[products.length-1]} 6월 공급가`,issuedRev,0,bal+=issuedRev,"billing_docs","발행월 기준 제품군"],
+        ["2026-06-19","수동교정","합산입금 분해",manualDebit,Math.round(manualDebit*.42),bal+=Math.round(manualDebit*.58),"manual_adjustments","증빙 보존"],
+        ["2026-06-25","입금","수동확정 충당",0,pay2,bal-=pay2,"payment_alloc","담당자 확정"],
+        ["2026-06-30","실미수","월말 실사 스냅샷",Math.max(0,c.ar-bal),Math.max(0,bal-c.ar),c.ar,"ar_snapshots","계산미수 vs 실미수 gap 원인 기록"]
+      ];
+      return rows;
+    }
+    function ledgerTable(c){return table(["일자","구분","적요",["차변/매출","n"],["대변/수금","n"],["잔액","n"],"근거","gap 원인"],ledgerModel(c).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${KRW(r[3])}</td><td class="n">${KRW(r[4])}</td><td class="n">${KRW(r[5])}</td><td>${r[6]}</td><td>${r[7]}</td></tr>`));}
+    function ledgerSummary(c){
+      const rows=ledgerModel(c), calc=rows[rows.length-2][5], actual=c.ar, gap=actual-calc;
+      return `<section class="grid g4" style="margin-bottom:14px"><div class="kpi"><div class="v">${eok(rows[0][5])}</div><div class="k">전기잔액</div><div class="d">opening balance anchor</div></div><div class="kpi"><div class="v">${eok(calc)}</div><div class="k">계산미수</div><div class="d">원장 누적 계산값</div></div><div class="kpi ${Math.abs(gap)>10000000?"warn":""}"><div class="v">${eok(actual)}</div><div class="k">실미수</div><div class="d">마감 스냅샷</div></div><div class="kpi"><div class="v">${eok(Math.abs(gap))}</div><div class="k">gap</div><div class="d">${gap>=0?"수동교정/시점차 후보":"충당 과다 후보"}</div></div></section>`;
+    }
+    function ledgerGapProof(c){
+      const rows=ledgerModel(c), calc=rows[rows.length-2][5], gap=c.ar-calc;
+      const reasons=[["사용월/발행월 시점차","사용량형은 사용월, 발행형은 발행월 기준","recognition_basis"],["입금 귀속 지연","입금자명이 정본명과 달라 후보 상태로 대기","payer_map"],["합산입금 분해","1개 입금이 여러 청구월에 걸쳐 FIFO/수동 충당","payment_alloc"],["수수료 보정","net 입금은 fee_grossup 대변으로 phantom 미수 제거","fee_grossup"]];
+      return `<section class="panel" style="margin-top:14px"><h3>계산미수 vs 실미수 해석</h3><div class="notice" style="margin:0 0 12px">계산미수(${KRW(calc)})와 실미수(${KRW(c.ar)})의 차이 ${KRW(gap)}는 오류 하나가 아니라 시점·귀속·보정 이벤트의 합입니다.</div>${table(["gap 원인","synthetic 사례","근거 테이블"],reasons.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`))}</section>`;
+    }
+    function invoiceTotal(inv){return inv.supply+inv.vat;}
+    function selectedInvoice(){return invoiceDrafts.find(i=>i.id===selectedInvoiceId)||invoiceDrafts[0];}
+    function invoiceKpis(){
+      const wait=invoiceDrafts.filter(i=>["초안","검증완료","오류"].includes(i.status)).length, approved=invoiceDrafts.filter(i=>i.status==="Mock승인").length, error=invoiceDrafts.filter(i=>i.status==="오류").length, sum=invoiceDrafts.reduce((s,i)=>s+invoiceTotal(i),0);
+      return `<section class="grid g4"><div class="kpi"><div class="v">${wait}</div><div class="k">검증대기</div><div class="d">초안·검증완료 포함</div></div><div class="kpi ${error?"warn":""}"><div class="v">${error}</div><div class="k">검증오류</div><div class="d">거래처/첨부 확인</div></div><div class="kpi"><div class="v">${approved}</div><div class="k">Mock 승인</div><div class="d">실제 전송 없는 승인번호</div></div><div class="kpi"><div class="v">${eok(sum)}</div><div class="k">검증 합계</div><div class="d">공급가+부가세</div></div></section>`;
+    }
+    function invoiceRows(){return table(["선택","문서번호","작성일","거래처","제품",["공급가","n"],"첨부","상태"],invoiceDrafts.map(inv=>`<tr class="invoice-row${inv.id===selectedInvoiceId?" on":""}" data-invoice="${inv.id}" tabindex="0" role="button"><td><input type="checkbox" data-invoice-check="${inv.id}" ${inv.status==="검증완료"?"checked":""} aria-label="${inv.id} 선택"></td><td>${inv.id}</td><td>${inv.issueDate}</td><td>${inv.client}</td><td>${inv.product}</td><td class="n">${KRW(inv.supply)}</td><td>${inv.attachment?"거래명세서":"미첨부"}</td><td>${status(inv.status)}</td></tr>`));}
+    function invoicePreview(inv=selectedInvoice()){
+      const p=clientProfiles[inv.client]||{};
+      return `<div class="doc-preview"><div class="doc-head"><div><b>청구 문서 검증 미리보기</b><span>${inv.id} · ${inv.issueDate} · ${inv.status}</span></div><div><span>Mock 승인번호</span><b>${inv.issueNo||"검증 전"}</b></div></div><section class="grid g2"><div><small>공급받는자</small><b>${inv.client}</b><small>${p.brn||"-"} · ${p.email||"-"}<br>${p.address||"-"}</small></div><div><small>품목</small><b>${inv.product}</b><small>${inv.ym} 사용/발행 기준 검증<br>${inv.attachment?"거래명세서 첨부":"거래명세서 미첨부"}</small></div></section><div class="doc-total"><div><span>공급가</span><b>${KRW(inv.supply)}</b></div><div><span>부가세</span><b>${KRW(inv.vat)}</b></div><div><span>합계</span><b>${KRW(invoiceTotal(inv))}</b></div></div></div>`;
+    }
+    function invoiceForm(){return `<div class="form-grid"><div class="field"><label>거래처</label><select id="invoiceClient">${clients.map(c=>`<option>${c.biz}</option>`).join("")}</select></div><div class="field"><label>제품</label><select id="invoiceProduct">${["Orion","Lumen","Atlas","Nova","Prism"].map(p=>`<option>${p}</option>`).join("")}</select></div><div class="field"><label>작성일</label><input id="invoiceDate" value="2026-06-30"></div><div class="field"><label>공급가</label><input id="invoiceSupply" type="number" value="32000000"></div><div class="field full"><label>비고</label><textarea id="invoiceMemo">월마감 검증 샘플</textarea></div><div class="field full"><button class="mini-btn" id="invoiceAdd" type="button">검증 초안 추가</button></div></div>`;}
+    function billingView(){return `${invoiceKpis()}<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>Mock 검증 대상</h3>${actionbar([["invoice-validate","Mock 검증"],["invoice-attach","명세서 첨부"],["invoice-issue","Mock 승인 처리"]])}<div id="invoiceTable">${invoiceRows()}</div></div><div class="panel"><h3>검증 초안</h3>${invoiceForm()}</div></section><section class="panel" style="margin-top:14px"><h3>Mock 문서 미리보기</h3><div id="invoicePreview">${invoicePreview()}</div></section>`;}
+    function selectedContract(){return contracts.find(r=>r[0]===selectedContractNo)||contracts[0];}
+    function contractRows(){return table(["계약번호","거래처","제품","거래유형","기간","승인","상태"],contracts.map(r=>{const m=contractMeta[r[0]]||{};return `<tr class="contract-row${r[0]===selectedContractNo?" on":""}" data-contract="${r[0]}" tabindex="0" role="button"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]} ~ ${r[5]}</td><td>${m.approval||"검토중"}</td><td>${status(r[6])}</td></tr>`;}));}
+    function contractDetail(r=selectedContract()){
+      const m=contractMeta[r[0]]||{};
+      return `<div class="doc-preview"><div class="doc-head"><div><b>${r[0]}</b><span>${r[1]} · ${r[2]} · ${r[3]}</span></div><div><span>CLM</span><b>${m.clm||"미연결"}</b></div></div><section class="grid g2"><div><small>계약기간</small><b>${r[4]} ~ ${r[5]}</b><small>갱신 ${m.renewal||"-"} · 담당 ${m.owner||r[1]}</small></div><div><small>조건</small><b>${m.rate||"표준"}</b><small>${m.memo||"표준 조건"}<br>승인 ${m.approval||"검토중"}</small></div></section><div class="mini-grid" style="margin-top:12px"><div class="mini-card"><b>직판/수수료/바이리셀</b><span>${r[3]} 기준으로 매출과 정산 렌즈 분리</span></div><div class="mini-card"><b>파트너 요율</b><span>${m.rate||"표준"} · 제품별 기본요율 우선</span></div><div class="mini-card"><b>기관별 예외</b><span>${m.memo||"예외 없음"} · 정산 전 검증</span></div><div class="mini-card"><b>완료계약 Sync</b><span>CLM 완료 문서를 운영 계약으로 반영</span></div></div></div>`;
+    }
+    function contractForm(){return `<div class="form-grid"><div class="field"><label>거래처</label><select id="contractClient">${clients.map(c=>`<option>${c.biz}</option>`).join("")}</select></div><div class="field"><label>제품</label><select id="contractProduct">${["Orion","Lumen","Atlas","Nova","Prism"].map(p=>`<option>${p}</option>`).join("")}</select></div><div class="field"><label>거래유형</label><select id="contractDeal"><option>직판</option><option>파트너수수료</option><option>바이리셀</option></select></div><div class="field"><label>요율/조건</label><input id="contractRate" value="표준"></div><div class="field"><label>시작일</label><input id="contractStart" value="2026-07-01"></div><div class="field"><label>종료일</label><input id="contractEnd" value="2027-06-30"></div><div class="field full"><button class="mini-btn" id="contractAdd" type="button">계약 저장</button></div></div>`;}
+    function contractsView(){
+      const active=contracts.filter(r=>r[6]==="진행").length, review=contracts.filter(r=>r[6]!=="진행").length;
+      return `<section class="grid g4"><div class="kpi"><div class="v">${contracts.length}</div><div class="k">계약</div><div class="d">직판·수수료·바이리셀</div></div><div class="kpi"><div class="v">${active}</div><div class="k">진행</div><div class="d">승인 완료 포함</div></div><div class="kpi warn"><div class="v">${review}</div><div class="k">검토</div><div class="d">조건 확인 필요</div></div><div class="kpi"><div class="v">${Object.values(contractMeta).filter(m=>m.clm).length}</div><div class="k">CLM 연결</div><div class="d">mock 계약문서 ID</div></div></section><section class="grid g2" style="margin-top:14px"><div class="panel"><h3>계약 목록</h3>${actionbar([["contract-approve","승인 요청"],["contract-clm","CLM 연결"],["contract-renewal","갱신 일정 생성"]])}<div id="contractsTable">${contractRows()}</div></div><div class="panel"><h3>계약 상세</h3><div id="contractDetail">${contractDetail()}</div></div></section>${clmQueuePanel()}<section class="panel" style="margin-top:14px"><h3>신규 계약 입력</h3>${contractForm()}</section>`;
+    }
+    function client360Payload(name){
+      const c=clients.find(x=>x.biz===name)||clients[0];
+      return {
+        client:c,
+        contracts:contracts.filter(r=>r[1]===c.biz),
+        payments:payments.filter(p=>p[2]===c.biz||accountKey(p[1])===c.biz||accountKey(p[2])===c.biz),
+        usage:usage.filter(r=>r[0]===c.biz),
+        crm:crm.filter(r=>r[0]===c.biz),
+        ledger:ledgerModel(c)
+      };
+    }
+    function apiRoute(path){return apiCatalog.find(a=>a.path===path)||apiCatalog[0];}
+    function apiEnvelope(path,params={}){
+      const route=apiRoute(path), startedAt=new Date().toISOString();
+      return {ok:true,method:route.method,path:route.path,module:route.module,label:route.label,traceId:`MOCK-${Math.random().toString(36).slice(2,8).toUpperCase()}`,latencyMs:route.latency,params,startedAt,data:route.response(params)};
+    }
+    function mockApi(path,params={}){
+      const route=apiRoute(path);
+      return new Promise(resolve=>setTimeout(()=>resolve(apiEnvelope(path,params)),Math.min(280,route.latency+30)));
+    }
+    function apiJson(path,params={}){return esc(JSON.stringify(apiEnvelope(path,params),null,2));}
+    function apiHealthPanel(){
+      const rows=apiCatalog.slice(0,10).map((a,i)=>`<div class="rowbar"><span>${a.module} · ${a.label}</span><div class="track"><div class="fill" style="width:${Math.max(18,100-a.latency)}%"></div></div><b>${a.latency}ms</b></div>`).join("");
+      return `<section class="panel" style="margin-top:14px"><h3>서비스 API 상태</h3><div class="api-health">${rows}</div></section>`;
+    }
+    function apiConsoleView(){
+      const first=apiCatalog[0];
+      const moduleRows=[...new Set(apiCatalog.map(a=>a.module))].map(m=>{const rows=apiCatalog.filter(a=>a.module===m);return `<div class="kpi"><div class="v">${rows.length}</div><div class="k">${m}</div><div class="d">평균 ${Math.round(rows.reduce((s,a)=>s+a.latency,0)/rows.length)}ms</div></div>`;}).join("");
+      return `<section class="grid g2"><div class="panel"><h3>API 카탈로그</h3><div class="api-list">${apiCatalog.map((a,i)=>`<button class="api-endpoint${i===0?" on":""}" type="button" data-api-path="${a.path}"><b><span class="api-chip">${a.method}</span>${a.path}</b><span>${a.module} · ${a.label} · ${a.latency}ms</span></button>`).join("")}</div></div><div class="panel"><h3>응답 미리보기</h3><div class="api-meta" id="apiMeta"><span class="api-chip">${first.method}</span><span class="api-chip">${first.module}</span><span class="api-chip">${first.latency}ms</span></div><pre class="api-json" id="apiResponse">${apiJson(first.path)}</pre></div></section><section class="grid g4" style="margin-top:14px">${moduleRows}</section>`;
+    }
+    function numberTotals(){
+      const rev=clients.reduce((s,c)=>s+c.rev,0), cash=clients.reduce((s,c)=>s+c.cash,0), ar=clients.reduce((s,c)=>s+c.ar,0);
+      const usageTotal=usage.reduce((s,r)=>s+r.slice(2).reduce((a,v)=>a+v,0),0), paymentTotal=payments.reduce((s,p)=>s+p[3],0);
+      const autoPayments=payments.filter(p=>["자동확정","수동확정"].includes(p[4])).length, products=new Set(clients.flatMap(c=>c.products.split(",").map(v=>v.trim())));
+      return {rev,cash,ar,usageTotal,paymentTotal,autoPayments,products:products.size,risky:clients.filter(c=>c.ar>=50000000).length,reviewPayments:payments.length-autoPayments,growth:(monthSales[5]/monthSales[0]-1)*100};
+    }
+    function screenMetrics(id){
+      const t=numberTotals(), ps=productStats();
+      const common=[["화면 항목",document.querySelectorAll(".view.on tbody tr,.view.on .card,.view.on .event,.view.on .rowbar").length||clients.length,"count",`${viewLabel(id)} 표시 항목`,"검색 연동"],["주의 항목",t.risky+t.reviewPayments,"count","미수·입금 검토 합산","관리대상","warn"],["Mock API",apiCatalog.length,"count","조회·액션 엔드포인트","연결"],["데모 메뉴",menus.flatMap(g=>g[1]).length,"count","상단 메뉴 연결",`${menus.flatMap(g=>g[1]).length}개`]];
+      const map={
+        clients:[["거래처",clients.length,"count","360 연결 가능","전체"],["주의 미수",t.risky,"count","5천만 이상","후속조치","warn"],["제품군",t.products,"count","중립 코드명","전체"],["평균 회수율",t.cash/t.rev*100,"percent","수금/매출",pct(t.cash/t.rev*100)]],
+        payments:[["입금 행",payments.length,"count","샘플 거래내역","6월"],["입금 합계",t.paymentTotal,"money","표시 행 합산","검증"],["검토 큐",t.reviewPayments,"count","미귀속·검토필요","처리대상","warn"],["자동귀속률",t.autoPayments/payments.length*100,"percent","확정 상태 기준",pct(t.autoPayments/payments.length*100)]],
+        sales:[[ps[0].product,ps[0].rev,"money","최대 제품군 매출",`${ps[0].clients}곳`],["제품군",ps.length,"count","거래처 연결 제품","중립"],["사용량 합계",t.usageTotal,"count","6개월 건수","건"],["침투 평균",ps.reduce((s,p)=>s+p.penetration,0)/ps.length,"percent","제품별 연결도","샘플"]],
+        usage:[["사용량 합계",t.usageTotal,"count","월별 건수 합산","6개월"],["입력 행",usage.length,"count","거래처×제품","확정대상"],["감소 알림",1,"count","최근 3개월 하락","확인","warn"],["월마감률",87,"percent","확정·발행 상태","샘플"]],
+        ar:[["실미수",t.ar,"money","거래처별 스냅샷","관리"],["주의 거래처",t.risky,"count","5천만 이상","확인","warn"],["미수율",t.ar/t.rev*100,"percent","실미수/매출","낮을수록 좋음"],["gap 분류",4,"count","원인 유형","샘플"]],
+        integrity:[["검사 항목",9,"count","정합 체크+처리 큐","대상"],["P1 큐",2,"count","즉시 확인","처리대상","warn"],["정합 평균",93.4,"percent","5개 항목 평균","정상"],["로그",audit.length,"count","변경 추적","보존"]]
+      };
+      return map[id]||common;
+    }
+    function numberMetrics(mode,activeView="dash"){
+      const t=numberTotals(), recovery=t.cash/t.rev*100, arRate=t.ar/t.rev*100, autoRate=t.autoPayments/payments.length*100;
+      const metrics={
+        money:[["매출인식",t.rev,"money","거래처 매출 합산","+12.4%"],["수금",t.cash,"money","입금 귀속 합산",pct(recovery)+" 회수"],["실미수",t.ar,"money",`주의 ${t.risky}곳`,"관리대상","warn"],["이번달 입금",t.paymentTotal,"money","샘플 입금 행 합산","+6건"]],
+        count:[["거래처",clients.length,"count","중립 샘플 법인",`${t.products}개 제품`],["계약",contracts.length,"count","진행·검토 계약","CLM 연결"],["사용량",t.usageTotal,"count","월별 사용실적 합계","6개월"],["검토 큐",t.reviewPayments+crm.filter(r=>r[1].includes("검토")||r[1].includes("확인")).length,"count","입금·CRM 확인 필요","오늘 처리","warn"]],
+        ratio:[["회수율",recovery,"percent","누적 수금 / 매출",pct(recovery)],["미수율",arRate,"percent","실미수 / 매출","낮을수록 좋음","warn"],["자동귀속률",autoRate,"percent","입금 자동·수동 확정",pct(autoRate)],["상반기 성장",t.growth,"percent","1월 대비 6월",`+${pct(t.growth)}`]],
+        screen:screenMetrics(activeView)
+      };
+      return metrics[mode]||metrics.money;
+    }
+    function mountReactNumbers(){
+      const rootEl=document.getElementById("react-number-root");
+      if(!rootEl)return;
+      if(!window.React||!window.ReactDOM){rootEl.innerHTML=`<section class="react-numbers"><div class="rn-head"><div class="rn-title"><b>운영 숫자</b><span>React 파일을 찾지 못해 정적 숫자로 표시</span></div></div><div class="rn-grid">${numberMetrics("money").map(m=>`<article class="rn-card ${m[5]||""}"><span class="rn-label">${m[0]}</span><strong class="rn-value">${m[2]==="money"?eok(m[1]):m[2]==="percent"?pct(m[1]):KRW(m[1])}</strong><div class="rn-note"><span>${m[3]}</span><span class="rn-delta">${m[4]}</span></div></article>`).join("")}</div></section>`;return;}
+      const h=React.createElement, modes=[["money","금액"],["count","건수"],["ratio","비율"],["screen","현재 화면"]];
+      function formatNumber(value,kind){return kind==="money"?eok(value):kind==="percent"?pct(value):KRW(Math.round(value));}
+      function AnimatedNumber({value,kind}){
+        const [current,setCurrent]=React.useState(0);
+        React.useEffect(()=>{
+          const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if(reduce){setCurrent(value);return;}
+          let frame,start;const duration=650;
+          const tick=now=>{start=start||now;const p=Math.min(1,(now-start)/duration), eased=1-Math.pow(1-p,3);setCurrent(value*eased);if(p<1)frame=requestAnimationFrame(tick);};
+          setCurrent(0);frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);
+        },[value]);
+        return h("strong",{className:"rn-value"},formatNumber(current,kind));
+      }
+      function NumberBoard(){
+        const [mode,setMode]=React.useState("money"), [activeView,setActiveView]=React.useState("dash");
+        React.useEffect(()=>{
+          const sync=e=>setActiveView(e.detail&&e.detail.id?e.detail.id:"dash");
+          window.addEventListener("viewchange",sync);
+          return()=>window.removeEventListener("viewchange",sync);
+        },[]);
+        const metrics=numberMetrics(mode,activeView);
+        return h("section",{className:"react-numbers","aria-label":"주요 숫자"},[
+          h("div",{className:"rn-head",key:"head"},[
+            h("div",{className:"rn-title",key:"title"},[h("b",{key:"b"},"운영 숫자"),h("span",{key:"s"},`${viewLabel(activeView)} 기준 · 샘플 데이터를 즉시 집계`)]),
+            h("div",{className:"rn-tabs",key:"tabs"},modes.map(([id,label])=>h("button",{key:id,type:"button",className:"rn-tab"+(mode===id?" on":""),"aria-pressed":mode===id,onClick:()=>setMode(id)},label)))
+          ]),
+          h("div",{className:"rn-grid",key:"grid"},metrics.map((m,i)=>h("article",{className:"rn-card "+(m[5]||""),key:m[0]},[
+            h("span",{className:"rn-label",key:"label"},m[0]),
+            h(AnimatedNumber,{value:m[1],kind:m[2],key:"value"}),
+            h("div",{className:"rn-note",key:"note"},[h("span",{key:"n"},m[3]),h("span",{className:"rn-delta",key:"d"},m[4])])
+          ])))
+        ]);
+      }
+      const app=h(NumberBoard);
+      if(ReactDOM.createRoot){ReactDOM.createRoot(rootEl).render(app);}else{ReactDOM.render(app,rootEl);}
+    }
+    function mountReactCharts(){
+      if(!window.React||!window.ReactDOM){
+        document.querySelectorAll("[data-react-chart]").forEach(el=>{
+          const isForecast=el.dataset.reactChart==="forecast", values=isForecast?forecastSales:monthSales, max=Math.max(...values);
+          el.innerHTML=`<div class="chart">${months.map((m,i)=>`<div class="bar"><i style="height:${Math.max(7,values[i]/max*100)}%"></i><span>${m}<br>${values[i].toFixed(1)}억</span></div>`).join("")}</div>`;
+        });
+        return;
+      }
+      const h=React.createElement;
+      function useElementWidth(){
+        const ref=React.useRef(null), [width,setWidth]=React.useState(0);
+        React.useEffect(()=>{
+          const node=ref.current;
+          if(!node)return;
+          const update=()=>setWidth(node.clientWidth||0);
+          update();
+          if("ResizeObserver" in window){
+            const observer=new ResizeObserver(update);
+            observer.observe(node);
+            return()=>observer.disconnect();
+          }
+          window.addEventListener("resize",update);
+          return()=>window.removeEventListener("resize",update);
+        },[]);
+        return [ref,width];
+      }
+      function RevenueChart({variant}){
+        const [wrapRef,width]=useElementWidth(), isForecast=variant==="forecast";
+        const values=isForecast?forecastSales:monthSales;
+        const rows=months.map((month,i)=>({month,value:values[i]}));
+        const [selected,setSelected]=React.useState(rows.length-1);
+        const max=Math.max(...values), total=values.reduce((s,v)=>s+v,0), avg=total/values.length;
+        const peakIndex=values.indexOf(max), growth=(values[values.length-1]/values[0]-1)*100, compact=width>0&&width<520;
+        const selectedRow=rows[selected]||rows[0], prev=selected>0?rows[selected-1].value:null;
+        const delta=prev===null?0:selectedRow.value-prev, deltaRate=prev?delta/prev*100:0;
+        const title=isForecast?"12개월 매출 전망":"월별 매출 추이";
+        const subtitle=isForecast?"기존 전망 데이터를 그대로 React로 반응형 렌더링":"기존 월별 매출 데이터를 그대로 React로 반응형 렌더링";
+        return h("div",{className:"rx-chart",ref:wrapRef,"aria-label":`${title} React 반응형 차트`},[
+          h("div",{className:"rx-head",key:"head"},[
+            h("div",{className:"rx-title",key:"title"},[h("b",{key:"b"},title),h("span",{key:"s"},subtitle)]),
+            h("span",{className:"rx-badge",key:"badge"},compact?"compact React":"responsive React")
+          ]),
+          h("div",{className:"rx-selected",key:"selected"},[
+            h("div",{key:"main"},[
+              h("b",{key:"label"},isForecast?"선택 월 전망":"선택 월 매출"),
+              h("strong",{key:"value"},`${selectedRow.month} ${selectedRow.value.toFixed(1)}억`)
+            ]),
+            h("span",{key:"delta"},prev===null?"기준 월":["전월 대비 ",h("em",{className:delta<0?"down":"",key:"d"},`${delta>=0?"+":""}${delta.toFixed(1)}억 (${deltaRate>=0?"+":""}${deltaRate.toFixed(1)}%)`)])
+          ]),
+          h("div",{className:"rx-plot",key:"plot"},rows.map((row,i)=>{
+            const height=Math.max(7,row.value/max*100), active=selected===i;
+            const barClass="rx-bar "+(isForecast?"forecast":"");
+            const choose=()=>setSelected(i);
+            return h("button",{type:"button",className:"rx-col"+(active?" on":""),key:row.month,onMouseEnter:choose,onFocus:choose,onClick:choose,onTouchStart:choose,onKeyDown:e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose();}},"aria-pressed":active,"aria-label":`${row.month} ${isForecast?"전망":"매출"} ${row.value.toFixed(1)}억`},[
+              h("div",{className:"rx-bars",key:"bars"},[
+                active?h("span",{className:"rx-value",key:"value"},`${row.value.toFixed(1)}억`):null,
+                h("i",{className:barClass,key:"bar",style:{height:`${height}%`},role:"img","aria-label":`${row.month} ${isForecast?"전망":"매출"} ${row.value.toFixed(1)}억`})
+              ]),
+              h("span",{className:"rx-label",key:"label"},row.month)
+            ]);
+          })),
+          h("div",{className:"rx-summary",key:"summary"},[
+            h("div",{className:"rx-mini",key:"total"},[h("span",{key:"l"},isForecast?"전망 합계":"매출 합계"),h("b",{key:"v"},`${total.toFixed(1)}억`)]),
+            h("div",{className:"rx-mini",key:"avg"},[h("span",{key:"l"},"월 평균"),h("b",{key:"v"},`${avg.toFixed(1)}억`)]),
+            h("div",{className:"rx-mini",key:"peak"},[h("span",{key:"l"},"최고월"),h("b",{key:"v"},`${months[peakIndex]} ${max.toFixed(1)}억`)]),
+            h("div",{className:"rx-mini",key:"growth"},[h("span",{key:"l"},"연초 대비"),h("b",{key:"v"},`${growth>=0?"+":""}${growth.toFixed(1)}%`)])
+          ]),
+          h("div",{className:"rx-legend",key:"legend"},[
+            h("span",{key:"source"},[h("i",{className:"rx-dot"+(isForecast?" forecast":""),key:"d"}),isForecast?"원래 전망값":"원래 매출값"])
+          ])
+        ]);
+      }
+      document.querySelectorAll("[data-react-chart]").forEach(el=>{
+        if(el.dataset.reactMounted)return;
+        el.dataset.reactMounted="1";
+        const app=h(RevenueChart,{variant:el.dataset.reactChart||"actual"});
+        if(ReactDOM.createRoot){ReactDOM.createRoot(el).render(app);}else{ReactDOM.render(app,el);}
+      });
+    }
+    const views={
+      dash(){
+        return `${kpis()}<section class="grid g3" style="margin-top:14px"><div class="hero"><div class="eyebrow">SYNTHETIC DATA · EXPLAINABLE REVENUE OPS</div><h2>계산미수와 실미수가 어긋나는 B2B 매출 운영을 원장·입금·사용실적·계약 기준으로 재구성</h2><p>은행 입금, 회계 원장, 청구 문서, 사용량, 계약을 거래처 단위 원장과 감사 가능한 충당 모델로 연결했습니다. All entities, amounts, contracts, and logs are synthetic.</p><div class="spine"><div class="node"><b>원천수집</b><span>입금·원장·사용량</span></div><div class="node"><b>거래처 축</b><span>정본명·alias</span></div><div class="node"><b>매출인식</b><span>발행월 vs 사용월</span></div><div class="node"><b>충당</b><span>FIFO·수동확정</span></div><div class="node"><b>미수정합</b><span>계산 vs 실</span></div><div class="node"><b>감사</b><span>근거·조치 로그</span></div></div></div><div class="panel"><h3>정합 상태</h3><div class="bars">${[["거래처 연결",98],["입금 귀속",94],["매출인식 룰",96],["원장 일치",92],["CLM 연결",86]].map(x=>`<div class="rowbar"><span>${x[0]}</span><div class="track"><div class="fill" style="width:${x[1]}%"></div></div><b>${x[1]}%</b></div>`).join("")}</div><div class="notice" style="margin:12px 0 0">입금 원문 → 후보 거래처 → FIFO/수동 충당 → 거래처장 잔액 변화 → 실미수 gap → 정합센터 원인 버킷 → 감사로그 흐름으로 연결됩니다.</div></div></section>${impactCards()}${portfolioContextPanel()}${caseStudyPanel(true)}<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>월별 매출 추이</h3><div class="react-chart-slot" data-react-chart="actual"></div></div><div class="panel"><h3>오늘의 업무 큐</h3>${table(["구분","대상",["금액","n"],"상태"],payments.slice(0,5).map(p=>`<tr><td>입금</td><td>${p[2]}</td><td class="n">${KRW(p[3])}</td><td>${status(p[4])}</td></tr>`))}</div></section>`;
+      },
+      forecast(){return `<section class="grid g4">${[["확정 매출",62.4,"계약·발행 기준"],["전망 매출",23.8,"사용량 추세 반영"],["해지 위험",4.1,"사용 감소 고객"],["신규 후보",8.6,"CRM 파이프라인"]].map(x=>`<div class="kpi"><div class="v">${x[1]}억</div><div class="k">${x[0]}</div><div class="d">${x[2]}</div></div>`).join("")}</section><section class="grid g2" style="margin-top:14px"><div class="panel"><h3>12개월 전망</h3><div class="react-chart-slot" data-react-chart="forecast"></div></div><div class="panel"><h3>전망 이벤트</h3>${table(["월","거래처","제품",["예상금액","n"],"구분"],[["2026-07","계정 D-04","Orion",85000000,"업셀"],["2026-08","계정 F-06","Nova",33000000,"신규"],["2026-09","계정 C-03","Orion",-22000000,"감소"],["2026-10","계정 E-05","Prism",64000000,"확대"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${KRW(r[3])}</td><td>${status(r[4])}</td></tr>`))}</div></section>`;},
+      trend(){return `<section class="grid g2"><div class="panel"><h3>거래처별 성장률</h3><div class="bars">${clients.map(c=>`<div class="rowbar"><span>${c.biz}</span><div class="track"><div class="fill" style="width:${Math.min(100,30+c.rev/16000000)}%"></div></div><b>${(c.rev/100000000).toFixed(1)}억</b></div>`).join("")}</div></div><div class="panel"><h3>종별 매출</h3>${table(["종별",["매출","n"],["미수","n"],"회수상태"],["엔터프라이즈","중견법인","지역법인"].map(t=>{let rows=clients.filter(c=>c.type===t), rev=rows.reduce((s,c)=>s+c.rev,0), ar=rows.reduce((s,c)=>s+c.ar,0);return `<tr><td>${t}</td><td class="n">${KRW(rev)}</td><td class="n">${KRW(ar)}</td><td>${status(ar>100000000?"검토필요":"정상")}</td></tr>`;}))}</div></section>`;},
+      clients(){return `<section class="cards">${clients.map(c=>`<div class="card client" data-client="${c.biz}"><b>${c.biz}</b><span>${c.type} · ${c.region}<br>${c.products}<br>담당 ${c.rep} · 미수 ${eok(c.ar)}</span><em>360 열기</em></div>`).join("")}</section><section class="panel" style="margin-top:14px"><h3>거래처 마스터</h3>${table(["거래처","종별","지역","영업","CX","제품",["미수","n"],"등급"],clients.map(c=>`<tr><td>${c.biz}</td><td>${c.type}</td><td>${c.region}</td><td>${c.rep}</td><td>${c.cx}</td><td>${c.products}</td><td class="n">${KRW(c.ar)}</td><td>${status(c.score)}</td></tr>`))}</section>`;},
+      crm(){return `<section class="grid g4">${[["진행 상담",18,"이번 달 접촉"],["갱신 예정",7,"90일 이내"],["미수 연계",5,"수금 확인 필요"],["업셀 후보",9,"추가 제품 후보"]].map(x=>`<div class="kpi"><div class="v">${x[1]}</div><div class="k">${x[0]}</div><div class="d">${x[2]}</div></div>`).join("")}</section><section class="panel" style="margin-top:14px"><h3>CRM 파이프라인</h3>${table(["거래처","단계","등급","최근 접촉","메모"],crm.map(r=>`<tr><td>${r[0]}</td><td>${status(r[1])}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`))}</section>`;},
+      reps(){return `<section class="grid g2"><div class="panel"><h3>담당자별 관리 현황</h3>${table(["담당자","거래처",["매출","n"],["미수","n"],"주의"],["담당 S-01","담당 S-02","담당 S-03","담당 S-04","담당 S-05"].map(rep=>{let rows=clients.filter(c=>c.rep===rep), rev=rows.reduce((s,c)=>s+c.rev,0), ar=rows.reduce((s,c)=>s+c.ar,0);return `<tr><td>${rep}</td><td>${rows.length}</td><td class="n">${KRW(rev)}</td><td class="n">${KRW(ar)}</td><td>${status(ar>80000000?"검토필요":"정상")}</td></tr>`;}))}</div><div class="panel"><h3>담당 변경 이력</h3>${table(["일자","거래처","이전","현재"],[["2026-06-20","계정 E-05","담당 S-00","담당 S-05"],["2026-06-12","계정 D-04","담당 S-01","담당 S-04"],["2026-05-31","계정 F-06","신규","담당 S-02"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`))}</div></section>`;},
+      contracts(){return contractsView();},
+      sales(){const rows=productStats();return `<section class="grid g2"><div class="panel"><h3>제품별 영업 현황</h3>${table(["제품","거래처수",["배분매출","n"],["배분미수","n"],"침투"],rows.map(r=>`<tr><td>${r.product}</td><td>${r.clients}</td><td class="n">${KRW(Math.round(r.rev))}</td><td class="n">${KRW(Math.round(r.ar))}</td><td><div class="cellbar"><i style="width:${r.penetration}%"></i></div></td></tr>`))}</div><div class="panel"><h3>중단·감소 알림</h3>${table(["거래처","제품","최근3M","이전3M","상태"],[["계정 C-03","Orion","2,133건","2,370건","감소"],["계정 B-02","Lumen","1,396건","1,284건","증가"],["계정 F-06","Nova","354건","289건","증가"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${status(r[4]==="감소"?"검토필요":"정상")}</td></tr>`))}</div></section>`;},
+      usage(){return `<section class="panel"><h3>사용실적 입력 매트릭스</h3>${actionbar([["usage-confirm","6월 확정"],["usage-issue","발행 확인"],["usage-review","감소 알림 점검"]])}${table(["지역법인","제품",["1월","n"],["2월","n"],["3월","n"],["4월","n"],["5월","n"],["6월","n"],"추세"],usage.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td>${r.slice(2).map(v=>`<td class="n">${KRW(v)}건</td>`).join("")}<td><div class="cellbar"><i style="width:${Math.min(100,r[7]/16)}%"></i></div></td></tr>`))}</section>`;},
+      billing(){return billingView();},
+      payments(){return `<section class="grid g4">${[["입금 행",5921,"통장 거래내역"],["자동확정",5402,"거래처 귀속"],["검토 큐",316,"후보 다수·미귀속"],["수동충당",203,"입금별 청구 연결"]].map(x=>`<div class="kpi"><div class="v">${x[1]}</div><div class="k">${x[0]}</div><div class="d">${x[2]}</div></div>`).join("")}</section><section class="panel" style="margin-top:14px"><h3>입금·수금</h3>${actionbar([["pay-match","자동매칭 실행"],["pay-confirm","검토건 확정"],["pay-alloc","충당 미리보기"]])}${table(["입금일","입금자","추천 거래처",["금액","n"],"상태","비고"],payments.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td><td class="n">${KRW(p[3])}</td><td>${status(p[4])}</td><td>${p[5]}</td></tr>`))}</section>${paymentAllocPanel()}`;},
+      ar(){return `<section class="grid g2"><div class="panel"><h3>미수 상위</h3>${table(["거래처",["계산미수","n"],["실미수","n"],["gap","n"],"상태"],clients.slice().sort((a,b)=>b.ar-a.ar).map(c=>`<tr><td>${c.biz}</td><td class="n">${KRW(c.ar+Math.round(c.ar*.08))}</td><td class="n">${KRW(c.ar)}</td><td class="n">${KRW(Math.round(c.ar*.08))}</td><td>${status(c.ar>80000000?"검토필요":"정상")}</td></tr>`))}</div><div class="panel"><h3>회수 가능성</h3><div class="bars">${clients.map(c=>`<div class="rowbar"><span>${c.biz}</span><div class="track"><div class="fill" style="width:${Math.max(18,100-c.ar/1500000)}%"></div></div><b>${c.score}</b></div>`).join("")}</div></div></section>`;},
+      ledger(){const c=clients[0];return `<div id="ledgerSummary">${ledgerSummary(c)}</div><section class="panel"><h3 id="ledgerTitle">${c.biz} 거래처장</h3><div class="notice" style="margin:0 0 12px">발행, 사용매출, 입금, 수동교정, 수수료 보정, 전기잔액, 계산미수, 실미수 스냅샷을 같은 원장에 섞어 gap 원인을 추적합니다.</div><div id="ledgerTable">${ledgerTable(c)}</div></section><div id="ledgerGapProof">${ledgerGapProof(c)}</div>`;},
+      agency(){return `<section class="grid g2"><div class="panel"><h3>파트너 계약</h3>${table(["파트너","제품","거래유형","대상 거래처","요율","상태"],[["파트너 P-01","Lumen","수수료","18","7.0%","진행"],["파트너 P-02","Orion","수수료","23","4.5%","진행"],["파트너 P-03","Atlas","바이리셀","7","9.0%","진행"],["파트너 P-01","Nova","수수료","11","6.5%","검토"]].map(r=>`<tr>${r.slice(0,5).map(v=>`<td>${v}</td>`).join("")}<td>${status(r[5])}</td></tr>`))}</div><div class="panel"><h3>예외 요율</h3>${table(["지역법인","파트너","제품","기본","예외"],[["계정 D-04","파트너 P-03","Atlas","8.5%","9.0%"],["계정 B-02","파트너 P-01","Lumen","7.0%","6.0%"],["계정 E-05","파트너 P-02","Orion","4.5%","5.0%"]].map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`))}</div></section>`;},
+      settlement(){return `<section class="panel"><h3>파트너 정산</h3>${actionbar([["settle-pdf","PDF 미리보기"],["settle-mail","메일 발송"],["settle-approve","정산 승인"]])}${table(["파트너","제품",["정산대상 매출","n"],"요율",["예상 수수료","n"],"상태"],settlement.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${KRW(r[2])}</td><td>${r[3]}</td><td class="n">${KRW(r[4])}</td><td>${status(r[5])}</td></tr>`))}</section>${partnerSettlementRulesPanel()}`;},
+      integrity(){return `<section class="grid g3"><div class="panel"><h3>정합 체크</h3>${actionbar([["integrity-scan","P1 자동 진단"],["integrity-rule","교정 룰 적용"],["integrity-log","감사로그 기록"]])}${table(["검사","대상","결과","조치"],[["거래처명 정본","1,284","정상","-"],["입금자 후보 다수","27","검토필요","수동확정"],["제품 분류 누락","14","검토","룰 추가"],["계산미수 gap","8","검토필요","원장 확인"],["파트너 요율 공백","3","검토","계약 확인"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${status(r[2])}</td><td>${r[3]}</td></tr>`))}</div><div class="panel"><h3>정합률</h3><div class="bars">${[["거래처 연결",98],["입금 귀속",91],["매출인식 분리",96],["원장 일치",88],["요율 완성",94]].map(x=>`<div class="rowbar"><span>${x[0]}</span><div class="track"><div class="fill" style="width:${x[1]}%"></div></div><b>${x[1]}%</b></div>`).join("")}</div></div></section>${integrityRootCausePanel()}${integrityCasePanel()}`;},
+      journey(){return journeyView();},
+      pipeline(){return pipelineView();},
+      db(){return `<section class="grid g2"><div class="panel"><h3>DB 뷰어</h3>${table(["테이블","설명",["샘플 행수","n"],"주요 컬럼"],dbTables.map((r,i)=>`<tr class="db-row${i===0?" on":""}" data-table="${r[0]}" tabindex="0" role="button" aria-label="${r[0]} 미리보기"><td>${r[0]}</td><td>${r[1]}</td><td class="n">${KRW(r[2])}</td><td>${r[3]}</td></tr>`))}</div><div class="panel"><h3>선택 테이블 미리보기</h3><div id="dbPreview">${dbPreview(dbTables[0][0])}</div></div></section>`;},
+      api(){return apiConsoleView();},
+      audit(){return `<section class="panel"><h3>감사 로그</h3>${table(["시각","이벤트","내용","사용자"],audit.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`))}</section><section class="timeline" style="margin-top:14px">${audit.map(r=>`<div class="event"><b>${r[0]}</b><span>${r[1]}<br>${r[3]}</span></div>`).join("")}</section>`;}
+    };
+    function mount(){
+      document.getElementById("nav").innerHTML=navHTML();
+      document.getElementById("views").innerHTML=Object.keys(views).map(k=>`<section class="view" id="view-${k}">${views[k]()}</section>`).join("");
+      document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
+      document.querySelectorAll(".client").forEach(c=>c.addEventListener("click",()=>openClient(c.dataset.client)));
+      augmentViews();
+      wireClientRows();
+      wireTables(document);
+      wireJumpTargets(document);
+      wireDbViewer(document);
+      wireApiConsole(document);
+      wireLedger(document);
+      wireActions(document);
+      wireInvoiceManager(document);
+      wireContractManager(document);
+      wireIntegrityCases(document);
+      wirePaymentAlloc(document);
+      document.querySelector(".x").addEventListener("click",closeModal);
+      document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+      document.getElementById("search").addEventListener("input",filterTables);
+      document.getElementById("clearSearch").addEventListener("click",()=>{document.getElementById("search").value="";filterTables();document.getElementById("search").focus();});
+      document.addEventListener("keydown",e=>{
+        const typing=["INPUT","TEXTAREA","SELECT"].includes(document.activeElement&&document.activeElement.tagName);
+        if(e.key==="Escape")closeModal();
+        if(e.key==="/"&&!typing){e.preventDefault();document.getElementById("search").focus();}
+      });
+      show("dash");
+      mountReactNumbers();
+      mountReactCharts();
+    }
+    function show(id){
+      document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
+      const target=document.querySelector(`#view-${id}`)||document.querySelector("#view-dash");
+      target.classList.add("on");
+      document.querySelectorAll("[data-view]").forEach(b=>{const on=b.dataset.view===id;b.classList.toggle("on",on);b.setAttribute("aria-current",on?"page":"false");});
+      document.getElementById("title").textContent=viewLabel(id);
+      filterTables();
+      window.dispatchEvent(new CustomEvent("viewchange",{detail:{id,title:viewLabel(id)}}));
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function filterTables(){
+      const q=document.getElementById("search").value.trim().toLowerCase();
+      const active=document.querySelector(".view.on");
+      if(active)active.querySelectorAll(".search-empty").forEach(el=>el.remove());
+      let total=0,visible=0;
+      document.querySelectorAll(".view.on tbody tr,.view.on .card,.view.on .event,.view.on .rowbar,.view.on .kpi,.view.on .step,.view.on .box,.view.on .rx-chart").forEach(el=>{
+        total++;
+        const matched=!q||el.textContent.toLowerCase().includes(q);
+        if(matched)visible++;
+        el.style.display=matched?"":"none";
+      });
+      if(q&&active&&total&&visible===0)active.insertAdjacentHTML("afterbegin",`<div class="search-empty"><b>검색 결과 없음</b><span>${esc(q)} 와 일치하는 현재 화면 항목이 없습니다.</span></div>`);
+      document.getElementById("resultCount").textContent=q?`${visible}/${total} 표시`:`${total}개 항목`;
+    }
+    function sortValue(text){
+      const raw=String(text||"").trim(), compact=raw.replace(/,/g,"");
+      const numeric=compact.replace(/원|건|억|%/g,"").trim();
+      if(numeric&&/^-?\d+(\.\d+)?$/.test(numeric)){
+        let n=Number(numeric);
+        if(raw.includes("억"))n*=100000000;
+        return n;
+      }
+      const dt=Date.parse(raw);
+      if(/^\d{4}-\d{2}/.test(raw)&&!Number.isNaN(dt))return dt;
+      return raw.toLowerCase();
+    }
+    function sortTable(table,index){
+      const tbody=table.tBodies[0], rows=[...tbody.rows].filter(r=>!r.querySelector(".empty"));
+      const dir=table.dataset.sortIndex===String(index)&&table.dataset.sortDir==="asc"?"desc":"asc", mul=dir==="asc"?1:-1;
+      rows.sort((a,b)=>{
+        const av=sortValue(a.cells[index]?a.cells[index].textContent:""), bv=sortValue(b.cells[index]?b.cells[index].textContent:"");
+        if(typeof av==="number"&&typeof bv==="number")return (av-bv)*mul;
+        return String(av).localeCompare(String(bv),"ko")*mul;
+      });
+      rows.forEach(r=>tbody.appendChild(r));
+      table.dataset.sortIndex=String(index);table.dataset.sortDir=dir;
+      table.querySelectorAll("th").forEach(th=>th.classList.remove("sorted","asc","desc"));
+      const th=table.querySelectorAll("th")[index];
+      if(th)th.classList.add("sorted",dir);
+    }
+    function wireTables(root=document){
+      root.querySelectorAll("table[data-sortable]").forEach(table=>{
+        if(table.dataset.sortWired)return;
+        table.dataset.sortWired="1";
+        table.querySelectorAll(".sort-btn").forEach(btn=>btn.addEventListener("click",()=>sortTable(table,Number(btn.dataset.sortIndex))));
+      });
+    }
+    function wireJumpTargets(root=document){
+      root.querySelectorAll("[data-jump]").forEach(el=>{
+        if(el.dataset.jumpWired)return;
+        el.dataset.jumpWired="1";
+        const go=()=>{closeModal();show(el.dataset.jump);};
+        el.addEventListener("click",go);
+        el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
+      });
+    }
+    function wireDbViewer(root=document){
+      root.querySelectorAll(".db-row").forEach(row=>{
+        if(row.dataset.dbWired)return;
+        row.dataset.dbWired="1";
+        const select=()=>{
+          const preview=document.getElementById("dbPreview");
+          if(!preview)return;
+          document.querySelectorAll(".db-row").forEach(r=>r.classList.toggle("on",r===row));
+          preview.innerHTML=dbPreview(row.dataset.table);
+          wireTables(preview);
+        };
+        row.addEventListener("click",select);
+        row.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}});
+      });
+    }
+    function wireApiConsole(root=document){
+      root.querySelectorAll("[data-api-path]").forEach(btn=>{
+        if(btn.dataset.apiWired)return;
+        btn.dataset.apiWired="1";
+        btn.addEventListener("click",async()=>{
+          const path=btn.dataset.apiPath, route=apiRoute(path), pre=document.getElementById("apiResponse"), meta=document.getElementById("apiMeta");
+          document.querySelectorAll("[data-api-path]").forEach(b=>b.classList.toggle("on",b===btn));
+          if(pre){pre.classList.add("loading");pre.textContent="mock endpoint 호출 중...";}
+          const res=await mockApi(path,path==="/api/client/360"?{biz:"계정 B-02"}:path==="/api/ledger"?{biz:"계정 B-02"}:{});
+          if(meta)meta.innerHTML=`<span class="api-chip">${route.method}</span><span class="api-chip">${route.module}</span><span class="api-chip">${res.latencyMs}ms</span><span class="api-chip">${res.traceId}</span>`;
+          if(pre){pre.classList.remove("loading");pre.textContent=JSON.stringify(res,null,2);}
+        });
+      });
+    }
+    function showToast(message){
+      const toast=document.getElementById("toast");
+      if(!toast)return;
+      toast.textContent=message;
+      toast.classList.add("on");
+      clearTimeout(showToast.timer);
+      showToast.timer=setTimeout(()=>toast.classList.remove("on"),2300);
+    }
+    function wireActions(root=document){
+      root.querySelectorAll("[data-action]").forEach(btn=>{
+        if(btn.dataset.actionWired)return;
+        btn.dataset.actionWired="1";
+        btn.addEventListener("click",async()=>{
+          if(btn.dataset.action.startsWith("invoice-")){await handleInvoiceAction(btn.dataset.action);return;}
+          if(btn.dataset.action.startsWith("contract-")){await handleContractAction(btn.dataset.action);return;}
+          btn.disabled=true;
+          const res=await mockApi("/api/actions/run",{action:btn.dataset.action,view:document.querySelector(".view.on")?.id?.replace("view-","")||"dash"});
+          btn.disabled=false;
+          btn.classList.add("done");
+          showToast(`${res.data.message} · ${res.traceId}`);
+          setTimeout(()=>btn.classList.remove("done"),1300);
+        });
+      });
+    }
+    function selectLedger(name){
+      const c=clients.find(x=>x.biz===name)||clients[0], title=document.getElementById("ledgerTitle"), tableBox=document.getElementById("ledgerTable"), summary=document.getElementById("ledgerSummary"), proof=document.getElementById("ledgerGapProof");
+      if(title)title.textContent=`${c.biz} 거래처장`;
+      if(tableBox){tableBox.innerHTML=ledgerTable(c);wireTables(tableBox);}
+      if(summary){summary.innerHTML=ledgerSummary(c);wireTables(summary);}
+      if(proof){proof.innerHTML=ledgerGapProof(c);wireTables(proof);}
+      document.querySelectorAll(".ledger-pick").forEach(card=>card.classList.toggle("on",card.dataset.ledgerClient===c.biz));
+      showToast(`${c.biz} 원장을 불러왔습니다.`);
+    }
+    function wireLedger(root=document){
+      root.querySelectorAll(".ledger-pick").forEach(card=>{
+        if(card.dataset.ledgerWired)return;
+        card.dataset.ledgerWired="1";
+        card.addEventListener("click",()=>selectLedger(card.dataset.ledgerClient));
+        card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectLedger(card.dataset.ledgerClient);}});
+      });
+    }
+    function refreshBilling(){
+      const view=document.getElementById("view-billing");
+      if(!view)return;
+      view.innerHTML=views.billing();
+      wireTables(view);wireActions(view);wireInvoiceManager(view);filterTables();
+    }
+    async function handleInvoiceAction(action){
+      if(action==="invoice-validate"){
+        const res=await mockApi("/api/tax-invoices/validate",{id:selectedInvoiceId});
+        invoiceDrafts.forEach(inv=>{if(inv.status!=="Mock승인")inv.status=inv.attachment&&inv.supply>0&&clientProfiles[inv.client]?.email?"검증완료":"오류";});
+        showToast(`Mock 검증 완료 · ${res.traceId}`);
+      }
+      if(action==="invoice-attach"){
+        const checked=[...document.querySelectorAll("[data-invoice-check]:checked")].map(i=>i.dataset.invoiceCheck);
+        const targets=checked.length?checked:[selectedInvoiceId];
+        invoiceDrafts.forEach(inv=>{if(targets.includes(inv.id)){inv.attachment=true;if(inv.status==="오류")inv.status="초안";}});
+        showToast(`${targets.length}건에 거래명세서를 첨부했습니다.`);
+      }
+      if(action==="invoice-issue"){
+        const checked=[...document.querySelectorAll("[data-invoice-check]:checked")].map(i=>i.dataset.invoiceCheck);
+        const targets=(checked.length?checked:[selectedInvoiceId]).map(id=>invoiceDrafts.find(i=>i.id===id)).filter(i=>i&&i.status==="검증완료");
+        const res=await mockApi("/api/tax-invoices/issue",{ids:targets.map(i=>i.id)});
+        targets.forEach((inv,i)=>{inv.status="Mock승인";inv.issueNo=`MOCK-${inv.issueDate.replace(/-/g,"")}-${String(i+1).padStart(3,"0")}`;});
+        showToast(`${targets.length}건 Mock 승인 처리 · ${res.traceId}`);
+      }
+      refreshBilling();
+    }
+    function wireInvoiceManager(root=document){
+      root.querySelectorAll(".invoice-row").forEach(row=>{
+        if(row.dataset.invoiceWired)return;
+        row.dataset.invoiceWired="1";
+        const select=()=>{selectedInvoiceId=row.dataset.invoice;document.querySelectorAll(".invoice-row").forEach(r=>r.classList.toggle("on",r.dataset.invoice===selectedInvoiceId));const box=document.getElementById("invoicePreview");if(box)box.innerHTML=invoicePreview();};
+        row.addEventListener("click",select);
+        row.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}});
+      });
+      root.querySelectorAll("[data-invoice-check]").forEach(ch=>{if(ch.dataset.checkWired)return;ch.dataset.checkWired="1";ch.addEventListener("click",e=>e.stopPropagation());});
+      const addBtn=root.querySelector("#invoiceAdd");
+      if(addBtn&&!addBtn.dataset.addWired){
+        addBtn.dataset.addWired="1";
+        addBtn.addEventListener("click",()=>{
+          const supply=Number(document.getElementById("invoiceSupply")?.value||0), id=`INV-2026-${String(invoiceDrafts.length+601).padStart(4,"0")}`;
+          invoiceDrafts.unshift({id,ym:"2026-06",issueDate:document.getElementById("invoiceDate")?.value||"2026-06-30",client:document.getElementById("invoiceClient")?.value||clients[0].biz,product:document.getElementById("invoiceProduct")?.value||"Orion",supply,vat:Math.round(supply*.1),status:"초안",attachment:false,issueNo:""});
+          selectedInvoiceId=id;showToast(`${id} 초안을 추가했습니다.`);refreshBilling();
+        });
+      }
+    }
+    function updateContractPanels(){
+      const tableBox=document.getElementById("contractsTable"), detail=document.getElementById("contractDetail");
+      if(tableBox){tableBox.innerHTML=contractRows();wireTables(tableBox);wireContractManager(tableBox);}
+      if(detail)detail.innerHTML=contractDetail();
+    }
+    async function handleContractAction(action){
+      const row=selectedContract(), meta=contractMeta[row[0]]||(contractMeta[row[0]]={});
+      if(action==="contract-approve"){
+        const res=await mockApi("/api/contracts/approve",{contractNo:row[0]});
+        meta.approval="승인요청";row[6]="진행";showToast(`${row[0]} 승인 요청 완료 · ${res.traceId}`);
+      }
+      if(action==="contract-clm"){
+        meta.clm=meta.clm||`CLM-24-${String(400+contracts.length).padStart(5,"0")}`;
+        showToast(`${row[0]} CLM 문서를 연결했습니다.`);
+      }
+      if(action==="contract-renewal"){
+        meta.renewal="D-90 일정 생성";
+        showToast(`${row[0]} 갱신 일정을 생성했습니다.`);
+      }
+      updateContractPanels();
+    }
+    function wireContractManager(root=document){
+      root.querySelectorAll(".contract-row").forEach(row=>{
+        if(row.dataset.contractWired)return;
+        row.dataset.contractWired="1";
+        const select=()=>{selectedContractNo=row.dataset.contract;document.querySelectorAll(".contract-row").forEach(r=>r.classList.toggle("on",r.dataset.contract===selectedContractNo));const box=document.getElementById("contractDetail");if(box)box.innerHTML=contractDetail();};
+        row.addEventListener("click",select);
+        row.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}});
+      });
+      const addBtn=root.querySelector("#contractAdd");
+      if(addBtn&&!addBtn.dataset.contractAddWired){
+        addBtn.dataset.contractAddWired="1";
+        addBtn.addEventListener("click",async()=>{
+          const no=`CT-2026-${String(contracts.length+1).padStart(3,"0")}`, client=document.getElementById("contractClient")?.value||clients[0].biz, product=document.getElementById("contractProduct")?.value||"Orion";
+          const row=[no,client,product,document.getElementById("contractDeal")?.value||"직판",document.getElementById("contractStart")?.value||"2026-07-01",document.getElementById("contractEnd")?.value||"2027-06-30","검토"];
+          await mockApi("/api/contracts/save",{contractNo:no});
+          contracts.unshift(row);contractMeta[no]={rate:document.getElementById("contractRate")?.value||"표준",clm:"",approval:"검토중",renewal:"D-120",owner:client,memo:"신규 저장"};selectedContractNo=no;
+          showToast(`${no} 계약을 저장했습니다.`);
+          const view=document.getElementById("view-contracts");
+          if(view){view.innerHTML=views.contracts();wireTables(view);wireActions(view);wireContractManager(view);filterTables();}
+        });
+      }
+    }
+    function wireIntegrityCases(root=document){
+      root.querySelectorAll(".case-row").forEach(row=>{
+        if(row.dataset.caseWired)return;
+        row.dataset.caseWired="1";
+        const select=()=>{
+          selectedIntegrityId=row.dataset.case;
+          document.querySelectorAll(".case-row").forEach(r=>r.classList.toggle("on",r.dataset.case===selectedIntegrityId));
+          const box=document.getElementById("integrityCaseDetail");
+          if(box)box.innerHTML=integrityCaseDetail();
+          showToast(`${selectedIntegrity().bucket} 근거 데이터를 열었습니다.`);
+        };
+        row.addEventListener("click",select);
+        row.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}});
+      });
+    }
+    function wirePaymentAlloc(root=document){
+      root.querySelectorAll(".payment-case-row").forEach(row=>{
+        if(row.dataset.paymentCaseWired)return;
+        row.dataset.paymentCaseWired="1";
+        const select=()=>{
+          selectedPaymentCase=row.dataset.paymentCase;
+          document.querySelectorAll(".payment-case-row").forEach(r=>r.classList.toggle("on",r.dataset.paymentCase===selectedPaymentCase));
+          const box=document.getElementById("paymentAllocDetail");
+          if(box){box.innerHTML=paymentAllocDetail();wireTables(box);}
+          showToast(`${selectedPaymentAlloc().id} 충당 상세를 열었습니다.`);
+        };
+        row.addEventListener("click",select);
+        row.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}});
+      });
+    }
+    function wireClientRows(){
+      const names=clients.map(c=>c.biz);
+      document.querySelectorAll(".client").forEach(card=>{
+        if(card.dataset.cardWired)return;
+        card.dataset.cardWired="1";
+        card.tabIndex=0;
+        card.setAttribute("role","button");
+        card.addEventListener("click",()=>openClient(card.dataset.client));
+        card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openClient(card.dataset.client);}});
+      });
+      document.querySelectorAll("#views tbody tr").forEach(tr=>{
+        if(tr.dataset.jump||tr.closest("#view-ledger"))return;
+        const name=names.find(n=>tr.textContent.includes(n));
+        if(!name||tr.dataset.clientWired)return;
+        tr.dataset.clientWired="1";
+        tr.classList.add("client-row");
+        tr.title=`${name} 360 보기`;
+        tr.tabIndex=0;
+        tr.setAttribute("role","button");
+        tr.addEventListener("click",()=>openClient(name));
+        tr.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openClient(name);}});
+      });
+    }
+    function add(view,html){document.querySelector(`#view-${view}`).insertAdjacentHTML("beforeend",html);}
+    function augmentViews(){
+      add("dash",dashboardOps());
+      add("forecast",recognitionRulesPanel()+`<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>제품별 전망 분해</h3>${table(["제품","확정","전망","위험","메모"],[["Orion","42.8억","9.2억","1.8억","사용량 상승"],["Lumen","16.7억","4.4억","0.7억","발행월 기준"],["Atlas","5.1억","6.8억","1.6억","사용월 기준"],["Nova","3.4억","1.2억","0.0억","파트너 예외 반영"]].map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`))}</div><div class="panel"><h3>공유 기준 확인</h3>${table(["화면","같이 쓰는 기준","검증"],[["대시보드","recognition_basis","총액 재계산"],["매출전망","recognition_basis + CRM 이벤트","월별 전망"],["거래처360","거래처별 ledger rollup","원장 일치"],["파트너정산","recognition_basis + rate","수수료 계산"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`))}</div></section>`);
+      add("trend",`<section class="panel" style="margin-top:14px"><h3>월별 활성 거래처 추이</h3>${table(["월",["활성","n"],["신규","n"],["이탈","n"],["순증","n"],"메모"],[["1월",82,6,1,5,"신규 계약 반영"],["2월",86,5,1,4,"제품 계약 증가"],["3월",91,7,2,5,"사용량 상품 확대"],["4월",94,4,1,3,"파트너 신규"],["5월",99,8,3,5,"Atlas 후보 증가"],["6월",103,6,2,4,"미수 위험 2곳"]].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td>${r[5]}</td></tr>`))}</section>`);
+      add("clients",`<section class="grid g3" style="margin-top:14px"><div class="panel"><h3>필터 프리셋</h3><div class="cards" style="grid-template-columns:repeat(3,1fr)"><div class="card"><b>미수 5천만 이상</b><span>5곳 · 수금 follow-up</span><em>채권관리</em></div><div class="card"><b>파트너 계약</b><span>7곳 · 요율/권한 확인</span><em>정산연계</em></div><div class="card"><b>신규 온보딩</b><span>3곳 · 첫 청구 예정</span><em>영업관리</em></div></div></div><div class="panel"><h3>마스터 완성도</h3><div class="bars">${[["가상 청구ID",99],["종별",96],["주소/지역",94],["담당자",100],["청구 수신 이메일",91]].map(x=>`<div class="rowbar"><span>${x[0]}</span><div class="track"><div class="fill" style="width:${x[1]}%"></div></div><b>${x[1]}%</b></div>`).join("")}</div></div></section>`);
+      add("crm",`<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>다음 액션</h3>${table(["기한","거래처","액션","담당","지연"],[["D+1","계정 B-02","입금 증빙 확인","담당 S-02","0일"],["D+2","계정 C-03","사용량 감소 원인 확인","담당 S-03","1일"],["D+5","계정 D-04","Atlas 견적 재발송","담당 S-04","0일"],["D+7","계정 E-05","담당자 변경 인사","담당 S-05","0일"]].map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`))}</div><div class="panel"><h3>상담 이력 타임라인</h3><section class="timeline">${crm.slice(0,6).map(r=>`<div class="event"><b>${r[3]}</b><span>${r[0]}<br>${r[1]}</span></div>`).join("")}</section></div></section>`);
+      add("reps",`<section class="panel" style="margin-top:14px"><h3>역할별 부하</h3>${table(["담당","역할","지역","거래처","미수 위험","다음 액션"],[["담당 S-01","영업","서울·광주",2,1,"갱신 2건"],["담당 S-02","영업","경기·대구",2,1,"수금확인 1건"],["CX C-01","CX","서울·경남",3,0,"사용검수 3건"],["CX C-04","CX","부산·강원",3,2,"온보딩 2건"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td>${r[5]}</td></tr>`))}</section>`);
+      add("contracts",`<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>만료·검토 큐</h3>${table(["계약번호","거래처","D-day","상태","조치"],[["AT-2026-017","계정 H-08","D-184","검토","바이리셀 조건 확인"],["NV-2026-009","계정 F-06","D-304","검토","정식 계약번호 확정"],["LU-2026-014","계정 B-02","D-226","진행","파트너 권한 확인"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${status(r[3])}</td><td>${r[4]}</td></tr>`))}</div><div class="panel"><h3>CLM 연결 샘플</h3>${table(["계약번호","품의/CLM","승인상태","마지막 동기화"],[["OR-2026-001","CLM-24-00182","승인","2026-06-21"],["LU-2026-014","CLM-24-00211","승인","2026-06-18"],["AT-2026-017","품의 대기","검토","2026-06-25"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${status(r[2])}</td><td>${r[3]}</td></tr>`))}</div></section>`);
+      add("sales",`<section class="panel" style="margin-top:14px"><h3>제품별 월 침투율</h3>${table(["제품",["1월","n"],["2월","n"],["3월","n"],["4월","n"],["5월","n"],["6월","n"],"추세"],[["Orion",62,64,67,69,71,72],["Lumen",38,39,41,42,43,44],["Atlas",21,23,25,27,29,31],["Nova",19,20,22,23,24,26]].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="n">${v}%</td>`).join("")}<td><div class="cellbar"><i style="width:${r[6]}%"></i></div></td></tr>`))}</section>`);
+      add("usage",`<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>확정·문서 검증 상태</h3>${table(["지역법인","월","확정","문서검증","비고"],[["계정 A-01","2026-06","확정","Mock승인","정상"],["계정 B-02","2026-06","확정","검증대기","파트너 확인"],["계정 C-03","2026-06","미확정","-","사용량 감소"],["계정 D-04","2026-06","확정","Mock승인","Atlas 포함"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${status(r[2]==="확정"?"정상":"검토")}</td><td>${status(r[3])}</td><td>${r[4]}</td></tr>`))}</div><div class="panel"><h3>제출 순서</h3><div class="bars">${["계정 A-01","계정 B-02","계정 C-03","계정 D-04","계정 E-05"].map((n,i)=>`<div class="rowbar"><span>${i+1}. ${n}</span><div class="track"><div class="fill" style="width:${90-i*11}%"></div></div><b>${90-i*11}%</b></div>`).join("")}</div></div></section>`);
+      add("payments",`<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>입금별 충당 상세</h3>${table(["입금자","충당 방식","청구월","제품",["충당액","n"]],[["계정 A-01","FIFO","2026-05","Orion",42900000],["계정 C-03","자동분할","2026-03~05","Orion",71500000],["계정 D-04 약칭","수동","2026-05","Atlas",12100000],["계정 D-04 약칭","수동","2026-06","Orion",10600000]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="n">${KRW(r[4])}</td></tr>`))}</div><div class="panel"><h3>미귀속 원인</h3><div class="bars">${[["입금자 약칭",38],["합산입금",27],["비AR 채널",18],["외화/수수료 차이",11],["동명 거래처",6]].map(x=>`<div class="rowbar"><span>${x[0]}</span><div class="track"><div class="fill" style="width:${x[1]*2}%"></div></div><b>${x[1]}건</b></div>`).join("")}</div></div></section>`);
+      add("ar",`<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>Aging Bucket</h3>${table(["구간",["거래처","n"],["금액","n"],"관리 액션"],[["0~30일",18,124000000,"정상 모니터링"],["31~60일",7,98000000,"담당자 확인"],["61~90일",4,76000000,"수금 일정 협의"],["90일+",3,86000000,"관리자 리뷰"]].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${KRW(r[2])}</td><td>${r[3]}</td></tr>`))}</div><div class="panel"><h3>gap 원인 분류</h3>${table(["원인","건수",["금액","n"],"상태"],[["합산입금 미분배",8,82000000,"검토필요"],["실사 기준일 차이",5,39000000,"정상"],["비AR 계정",3,28000000,"검토"],["파트너 경유",4,21000000,"정상"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${KRW(r[2])}</td><td>${status(r[3])}</td></tr>`))}</div></section>`);
+      add("ledger",`<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>거래처 선택</h3><div class="cards" style="grid-template-columns:repeat(2,1fr)">${clients.slice(0,4).map((c,i)=>`<div class="card ledger-pick${i===0?" on":""}" data-ledger-client="${c.biz}" tabindex="0" role="button" aria-label="${c.biz} 원장 보기"><b>${c.biz}</b><span>잔액 ${eok(c.ar)} · ${c.products}</span><em>원장 보기</em></div>`).join("")}</div></div><div class="panel"><h3>원장 해석</h3><div class="mini-grid"><div class="mini-card"><b>계산미수</b><span>전기잔액+매출-수금+조정</span></div><div class="mini-card"><b>실미수</b><span>마감 스냅샷 기준</span></div><div class="mini-card"><b>gap 원인</b><span>시점차, 합산입금, 수수료 net 입금</span></div><div class="mini-card"><b>감사</b><span>수동확정과 조정행 보존</span></div></div></div></section>`);
+      add("agency",`<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>파트너 마스터</h3>${table(["파트너","담당","권한 제품","계약 거래처","메일"],[["파트너 P-01","담당 S-01","Lumen, Nova",29,"settle-p01@example.com"],["파트너 P-02","담당 S-02","Orion",23,"ops-p02@example.com"],["파트너 P-03","담당 S-04","Atlas",7,"ops-p03@example.com"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${r[3]}</td><td>${r[4]}</td></tr>`))}</div><div class="panel"><h3>거래처 배정 이력</h3>${table(["일자","지역법인","이전","현재","사유"],[["2026-06-01","계정 D-04","직판","파트너 P-03","Atlas 바이리셀"],["2026-05-15","계정 B-02","직판","파트너 P-01","제품 파트너"],["2026-04-01","계정 G-07","직판","파트너 P-02","Orion 수수료"]].map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`))}</div></section>`);
+      add("settlement",`<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>거래처별 정산 상세</h3>${table(["파트너","지역법인","제품",["매출","n"],["수수료","n"]],[["파트너 P-01","계정 B-02","Lumen",74000000,4440000],["파트너 P-02","계정 E-05","Orion",98000000,4410000],["파트너 P-03","계정 D-04","Atlas",39000000,3510000],["파트너 P-01","계정 J-10","Nova",45000000,2700000]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${KRW(r[3])}</td><td class="n">${KRW(r[4])}</td></tr>`))}</div><div class="panel"><h3>정산서 발송 상태</h3>${table(["파트너","PDF","메일","승인코드"],[["파트너 P-01","생성완료","발송대기","AG-2026-018"],["파트너 P-02","생성완료","발송완료","AG-2026-022"],["파트너 P-03","검토필요","보류","AG-2026-031"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${status(r[2]==="발송완료"?"정상":r[2]==="보류"?"검토":"메일 대기")}</td><td>${r[3]}</td></tr>`))}</div></section>`);
+      add("integrity",`<section class="panel" style="margin-top:14px"><h3>처리 큐</h3>${table(["심각도","대상","근거 데이터","담당","처리상태"],[["P1","계정 B-02","입금자 약칭+동액 후보","담당 S-02","검토필요"],["P1","계정 G-07","합산입금 미분배","담당 S-01","검토필요"],["P2","Atlas 제품분류","발행 품목 orphan","담당 S-04","검토"],["P3","담당자 공백","CRM 신규행","담당 S-05","정상"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${status(r[4])}</td></tr>`))}</section>`);
+      add("db",`<section class="panel" style="margin-top:14px"><h3>테이블 연결 구조</h3><div class="schema">${["clients","billing_docs","usage_records","payments","payment_alloc","audit"].map((n,i)=>`<div class="box"><b>${n}</b><span>${i===0?"거래처 축":i===1?"청구·매출":i===2?"사용량":i===3?"입금 원장":i===4?"충당": "변경 이력"}</span></div>`).join("")}</div></section>`);
+      add("audit",`<section class="panel" style="margin-top:14px"><h3>변경 전후 Diff</h3>${table(["시각","객체","필드","변경 전","변경 후"],[["09:28","client:계정 B-02","biz_alias","계정 B-02 약칭","계정 B-02"],["10:31","agency_rate:파트너 P-03","rate","8.5%","9.0%"],["11:07","crm:계정 E-05","rep","담당 S-00","담당 S-05"],["11:40","report:2026-06","status","draft","closed"]].map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`))}</section>`);
+    }
+    function closeModal(){
+      const modal=document.getElementById("modal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden","true");
+      document.body.classList.remove("modal-open");
+    }
+    function openClient(name){
+      const c=clients.find(x=>x.biz===name)||clients[0];
+      const relatedContracts=contracts.filter(r=>r[1]===c.biz);
+      const relatedPayments=payments.filter(p=>p[2]===c.biz||accountKey(p[1])===c.biz||accountKey(p[2])===c.biz);
+      const relatedUsage=usage.filter(r=>r[0]===c.biz);
+      const relatedCrm=crm.filter(r=>r[0]===c.biz).slice(-4);
+      const nextStatus=c.ar>80000000?"검토필요":c.ar>30000000?"입금 확인":"정상";
+      document.getElementById("modalTitle").textContent=c.biz;
+      document.getElementById("modalSub").textContent=`${c.type} · ${c.region} · 담당 ${c.rep} / CX ${c.cx}`;
+      document.getElementById("modalBody").innerHTML=`<section class="grid g4"><div class="kpi"><div class="v">${eok(c.rev)}</div><div class="k">누적 매출</div><div class="d">${c.products}</div></div><div class="kpi"><div class="v">${eok(c.cash)}</div><div class="k">수금</div><div class="d">${c.agency}</div></div><div class="kpi warn"><div class="v">${eok(c.ar)}</div><div class="k">현재 미수</div><div class="d">${status(nextStatus)}</div></div><div class="kpi"><div class="v">${c.score}</div><div class="k">영업 등급</div><div class="d">갱신 우선순위</div></div></section><section class="grid g2" style="margin-top:14px"><div class="panel"><h3>계약</h3>${table(["계약번호","제품","거래유형","기간","상태"],relatedContracts.length?relatedContracts.map(r=>`<tr><td>${r[0]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]} ~ ${r[5]}</td><td>${status(r[6])}</td></tr>`):[emptyRow(5,"연결된 계약 샘플이 없습니다")])}</div><div class="panel"><h3>입금</h3>${table(["일자","입금자",["금액","n"],"상태","비고"],relatedPayments.length?relatedPayments.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td class="n">${KRW(p[3])}</td><td>${status(p[4])}</td><td>${p[5]}</td></tr>`):[emptyRow(5,"최근 입금 샘플이 없습니다")])}</div></section><section class="grid g2" style="margin-top:14px"><div class="panel"><h3>사용실적</h3>${table(["제품",["1월","n"],["2월","n"],["3월","n"],["4월","n"],["5월","n"],["6월","n"]],relatedUsage.length?relatedUsage.map(r=>`<tr><td>${r[1]}</td>${r.slice(2).map(v=>`<td class="n">${KRW(v)}건</td>`).join("")}</tr>`):[emptyRow(7,"사용실적 샘플이 없습니다")])}</div><div class="panel"><h3>최근 CRM</h3>${table(["일자","단계","등급","메모"],relatedCrm.length?relatedCrm.map(r=>`<tr><td>${r[3]}</td><td>${status(r[1])}</td><td>${r[2]}</td><td>${r[4]}</td></tr>`):[emptyRow(4,"최근 CRM 샘플이 없습니다")])}</div></section><section class="panel" style="margin-top:14px"><h3>원장 요약</h3><div class="bars"><div class="rowbar"><span>매출</span><div class="track"><div class="fill" style="width:92%"></div></div><b>${eok(c.rev)}</b></div><div class="rowbar"><span>수금</span><div class="track"><div class="fill" style="width:${Math.round(c.cash/c.rev*100)}%"></div></div><b>${eok(c.cash)}</b></div><div class="rowbar"><span>미수</span><div class="track"><div class="fill" style="width:${Math.max(8,Math.round(c.ar/c.rev*100))}%;background:linear-gradient(90deg,var(--amber),var(--red))"></div></div><b>${eok(c.ar)}</b></div></div></section>`;
+      const body=document.getElementById("modalBody");
+      body.insertAdjacentHTML("beforeend",`<section class="grid g2" style="margin-top:14px"><div class="panel"><h3>매출인식 기준</h3>${table(["제품군","기준","이중계상 방지"],recognitionRules.map(r=>`<tr><td>${r.group}</td><td>${r.basis}</td><td>${r.guard}</td></tr>`))}</div><div class="panel"><h3>거래처장 roll-up</h3>${ledgerSummary(c)}</div></section>${ledgerGapProof(c)}`);
+      wireTables(body);
+      const modal=document.getElementById("modal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden","false");
+      document.body.classList.add("modal-open");
+      document.querySelector(".x").focus();
+    }
+    mount();
+  </script>
+</body>
+</html>
+
+
